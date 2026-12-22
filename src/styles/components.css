@@ -307,3 +307,19 @@
   font-size: 14px;
   color: var(--error);
 }
+
+.code-box {
+  min-width: 0;
+  border-radius: 8px;
+  background: var(--graphite);
+}
+
+.code-box-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 8px 0;
+}
+
+.code-box .code {
+  padding-top: 8px;
+}

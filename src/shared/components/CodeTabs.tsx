@@ -1,14 +1,15 @@
 'use client';
 
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import CodeBlock from '@/shared/components/CodeBlock';
 
 type Props = {
   label: string;
-  tabs: { id: string; label: string; code: ReactNode }[];
+  tabs: { id: string; label: string; code: string }[];
+  copyable?: boolean;
 };
 
-export default function CodeTabs({ label, tabs }: Props) {
+export default function CodeTabs({ label, tabs, copyable }: Props) {
   const [selectedId, setSelectedId] = useState(tabs[0]?.id);
   const selected = tabs.find(tab => tab.id === selectedId) ?? tabs[0];
 
@@ -27,7 +28,7 @@ export default function CodeTabs({ label, tabs }: Props) {
           </button>
         ))}
       </div>
-      <CodeBlock>{selected?.code}</CodeBlock>
+      <CodeBlock copyValue={copyable ? selected?.code : undefined}>{selected?.code}</CodeBlock>
     </div>
   );
 }

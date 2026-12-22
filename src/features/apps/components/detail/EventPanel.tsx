@@ -1,12 +1,5 @@
-import { EVENT_SAMPLES } from '@/features/apps/lib/event-samples';
 import CodeTabs from '@/shared/components/CodeTabs';
-import { EVENT_LABELS, type EventType } from '@/shared/lib/events';
-
-const TABS = (Object.keys(EVENT_LABELS) as EventType[]).map(type => ({
-  id: type,
-  label: EVENT_LABELS[type],
-  code: EVENT_SAMPLES[type],
-}));
+import { EVENT_TABS } from '@/shared/lib/event-samples';
 
 export default function EventPanel() {
   return (
@@ -15,7 +8,7 @@ export default function EventPanel() {
         <h2 id='event-panel'>이 앱이 받는 이벤트</h2>
         <p>소켓, 웹훅, REST 모두 같은 형식이에요.</p>
       </div>
-      <CodeTabs label='이벤트 종류' tabs={TABS} />
+      <CodeTabs label='이벤트 종류' tabs={EVENT_TABS} />
       <div className='event-headers'>
         <h3>웹훅 요청 헤더</h3>
         <dl>

@@ -1,4 +1,4 @@
-import type { EventType } from '@/shared/lib/events';
+import { EVENT_LABELS, type EventType } from '@/shared/lib/events';
 
 function sample(type: EventType, at: string, fields: object): string {
   return JSON.stringify({ id: '1024', platform: 'chzzk', streamerId: '7', type, at, ...fields }, null, 2);
@@ -23,3 +23,9 @@ export const EVENT_SAMPLES: Record<EventType, string> = {
     month: 3,
   }),
 };
+
+export const EVENT_TABS = (Object.keys(EVENT_LABELS) as EventType[]).map(type => ({
+  id: type,
+  label: EVENT_LABELS[type],
+  code: EVENT_SAMPLES[type],
+}));
