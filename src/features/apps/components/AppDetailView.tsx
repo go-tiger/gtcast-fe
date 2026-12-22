@@ -1,6 +1,6 @@
 'use client';
 
-import { useParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useCallback, useState } from 'react';
 import ApiKeySection from '@/features/apps/components/detail/ApiKeySection';
 import AppTitle from '@/features/apps/components/detail/AppTitle';
@@ -17,8 +17,18 @@ import { ApiError } from '@/shared/lib/api';
 import { useLoad } from '@/shared/lib/use-load';
 
 export default function AppDetailView() {
-  const { id } = useParams<{ id: string }>();
+  const id = useSearchParams().get('id') ?? '';
+  if (!/^\d+$/.test(id)) return <MissingApp />;
   return <AppDetailContent key={id} id={id} />;
+}
+
+function MissingApp() {
+  return (
+    <main className='page deleted'>
+      <h1 className='page-title'>찾을 수 없는 앱이에요</h1>
+      <Button href='/apps'>내 앱으로</Button>
+    </main>
+  );
 }
 
 function AppDetailContent({ id }: { id: string }) {
@@ -48,21 +58,14 @@ function AppDetailContent({ id }: { id: string }) {
   }
 
   if (state.status === 'error') {
-    const missing = state.error instanceof ApiError && state.error.status === 404;
+    if (state.error instanceof ApiError && state.error.status === 404) return <MissingApp />;
     return (
-      <main className={missing ? 'page deleted' : 'page page-detail'}>
-        {missing ? (
-          <>
-            <h1 className='page-title'>찾을 수 없는 앱이에요</h1>
-            <Button href='/apps'>내 앱으로</Button>
-          </>
-        ) : (
-          <ErrorPanel
-            title='앱을 불러오지 못했어요'
-            description='서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.'
-            onRetry={retry}
-          />
-        )}
+      <main className='page page-detail'>
+        <ErrorPanel
+          title='앱을 불러오지 못했어요'
+          description='서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.'
+          onRetry={retry}
+        />
       </main>
     );
   }

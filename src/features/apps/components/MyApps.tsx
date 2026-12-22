@@ -21,7 +21,7 @@ const COLUMNS: Column<App>[] = [
     header: '이름',
     rowHeader: true,
     width: '26%',
-    render: app => <Link href={`/apps/${app.id}`}>{app.name}</Link>,
+    render: app => <Link href={`/apps/view?id=${app.id}`}>{app.name}</Link>,
   },
   {
     key: 'key',

@@ -1,26 +1,14 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import FromNotice from '@/features/auth/components/FromNotice';
 import LoginChoices from '@/features/auth/components/LoginChoices';
 import LoginHeader from '@/shared/components/LoginHeader';
-import StatusLine from '@/shared/components/StatusLine';
 
 export const metadata: Metadata = {
   title: '로그인',
 };
 
-const NOTICES: Record<string, string> = {
-  apps: '내 앱을 보려면 개발자로 로그인해 주세요',
-  me: '연결 관리를 보려면 스트리머로 로그인해 주세요',
-};
-
-async function FromNotice({ searchParams }: Pick<PageProps<'/login'>, 'searchParams'>) {
-  const { from } = await searchParams;
-  const notice = typeof from === 'string' && Object.hasOwn(NOTICES, from) ? NOTICES[from] : null;
-  if (!notice) return null;
-  return <StatusLine tone='accent'>{notice}</StatusLine>;
-}
-
-export default function LoginPage({ searchParams }: PageProps<'/login'>) {
+export default function LoginPage() {
   return (
     <>
       <LoginHeader />
@@ -32,7 +20,7 @@ export default function LoginPage({ searchParams }: PageProps<'/login'>) {
           </p>
         </div>
         <Suspense>
-          <FromNotice searchParams={searchParams} />
+          <FromNotice />
         </Suspense>
         <LoginChoices />
         <p className='login-note'>같은 치지직 계정으로 둘 다 로그인해도 개발자와 스트리머는 따로 관리돼요.</p>

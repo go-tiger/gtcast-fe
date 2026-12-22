@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useParams, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useCallback } from 'react';
 import ConnectCard from '@/features/streamer/components/ConnectCard';
 import { fetchConnectState } from '@/features/streamer/lib/streamer';
@@ -13,8 +13,9 @@ import { direction } from '@/shared/lib/josa';
 import { useLoad } from '@/shared/lib/use-load';
 
 export default function ConnectView() {
-  const { appId } = useParams<{ appId: string }>();
-  const returned = useSearchParams().get('done') === '1';
+  const searchParams = useSearchParams();
+  const appId = searchParams.get('appId') ?? '';
+  const returned = searchParams.get('done') === '1';
   return <ConnectContent key={appId} appId={appId} returned={returned} />;
 }
 
