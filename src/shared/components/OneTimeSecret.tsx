@@ -1,32 +1,21 @@
-'use client';
-
-import { useState } from 'react';
 import Button from '@/shared/components/Button';
+import CopyButton from '@/shared/components/CopyButton';
 
 type Props = {
+  title?: string;
   message: string;
   value: string;
   onDismiss: () => void;
 };
 
-export default function OneTimeSecret({ message, value, onDismiss }: Props) {
-  const [copiedValue, setCopiedValue] = useState<string | null>(null);
-
-  async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedValue(value);
-    } catch {
-      setCopiedValue(null);
-    }
-  }
-
+export default function OneTimeSecret({ title, message, value, onDismiss }: Props) {
   return (
     <div className='secret'>
+      {title && <h2>{title}</h2>}
       <p>{message}</p>
       <div className='secret-row'>
         <code className='secret-value'>{value}</code>
-        <Button onClick={handleCopy}>{copiedValue === value ? '복사했어요' : '복사'}</Button>
+        <CopyButton key={value} value={value} />
         <Button variant='quiet' onClick={onDismiss}>
           저장했어요
         </Button>
