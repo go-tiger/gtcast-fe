@@ -1,0 +1,18 @@
+import { apiFetch } from '@/shared/lib/api';
+import { API_URL } from '@/shared/lib/site';
+
+export const DEVELOPER_LOGIN_URL = `${API_URL}/login/developer`;
+export const STREAMER_LOGIN_URL = `${API_URL}/login/streamer`;
+
+export type Developer = {
+  id: string;
+  channelName: string;
+};
+
+export function fetchDeveloper(): Promise<Developer> {
+  return apiFetch<Developer>('/dev/me');
+}
+
+export function logoutDeveloper(): Promise<void> {
+  return apiFetch<void>('/dev/logout', { method: 'POST' });
+}
