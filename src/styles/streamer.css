@@ -1,0 +1,85 @@
+.page-lead {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.me-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.me-section h2 {
+  margin: 0;
+  font: 600 18px/1.3 var(--f-display);
+  letter-spacing: -0.02em;
+}
+
+.me-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.me-section-head span {
+  font-size: 15px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.grants {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-2);
+  list-style: none;
+}
+
+.grant {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.grant-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.grant-app {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.grant-name {
+  font: 500 16px/1.4 var(--f-display);
+}
+
+.grant-meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.grant-events {
+  flex: 0 1 180px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.me-section .empty-compact {
+  gap: 8px;
+}
+
+.me-section .empty-compact h2 {
+  font: 500 16px/1.4 var(--f-display);
+  letter-spacing: normal;
+}

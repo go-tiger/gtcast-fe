@@ -8,10 +8,16 @@ export const metadata: Metadata = {
   title: '로그인',
 };
 
+const NOTICES: Record<string, string> = {
+  apps: '내 앱을 보려면 개발자로 로그인해 주세요',
+  me: '연결 관리를 보려면 스트리머로 로그인해 주세요',
+};
+
 async function FromNotice({ searchParams }: Pick<PageProps<'/login'>, 'searchParams'>) {
   const { from } = await searchParams;
-  if (from !== 'apps') return null;
-  return <StatusLine tone='accent'>내 앱을 보려면 개발자로 로그인해 주세요</StatusLine>;
+  const notice = typeof from === 'string' && Object.hasOwn(NOTICES, from) ? NOTICES[from] : null;
+  if (!notice) return null;
+  return <StatusLine tone='accent'>{notice}</StatusLine>;
 }
 
 export default function LoginPage({ searchParams }: PageProps<'/login'>) {
