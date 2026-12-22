@@ -70,6 +70,10 @@ export default function DocsContent() {
           Socket.IO로 붙을 때 auth에 API 키를 넣어요. 키가 틀리면 바로 끊겨요. 허용받은 스트리머의 허용한 종류만 구독할
           수 있어요.
         </p>
+        <p>
+          지원하는 클라이언트: Node, 브라우저는 socket.io-client 3.x 이상(4.x 권장), Python은 python-socketio 5.x
+          이상이에요. socket.io-client 2.x로는 연결되지 않아요.
+        </p>
         <HighlightedCode code={SOCKET_EXAMPLE} />
         <DocTable
           head={['메시지', '설명']}
