@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import StreamerHeader from '@/shared/components/StreamerHeader';
+import { Suspense } from 'react';
+import ConnectView from '@/features/streamer/components/ConnectView';
 
 export const metadata: Metadata = {
   title: '앱 허용',
@@ -7,11 +8,8 @@ export const metadata: Metadata = {
 
 export default function ConnectPage() {
   return (
-    <>
-      <StreamerHeader variant='connect' />
-      <main className='page page-connect'>
-        <h1 className='page-title page-title-connect'>앱 허용</h1>
-      </main>
-    </>
+    <Suspense>
+      <ConnectView />
+    </Suspense>
   );
 }

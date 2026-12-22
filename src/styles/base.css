@@ -97,11 +97,6 @@ a:hover {
   gap: 36px;
 }
 
-.page-connect {
-  max-width: 480px;
-  padding: 32px 16px 80px;
-}
-
 .page-title {
   margin: 0;
   font: 600 28px/1.1 var(--f-display);

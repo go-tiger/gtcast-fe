@@ -83,3 +83,108 @@
   font: 500 16px/1.4 var(--f-display);
   letter-spacing: normal;
 }
+
+.connect-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-2);
+}
+
+.connect-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px 80px;
+}
+
+.connect-card {
+  align-self: flex-start;
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.connect-ask,
+.connect-result,
+.connect-intro,
+.connect-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.connect-ask {
+  gap: 24px;
+}
+
+.connect-result {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.connect-result .key {
+  margin-top: 8px;
+}
+
+.connect-intro,
+.connect-actions {
+  gap: 10px;
+}
+
+.connect-intro p,
+.connect-result p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.connect-events {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.connect-events > div {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.connect-events dt {
+  flex: 0 0 56px;
+  font: 500 15px/1.5 var(--f-display);
+}
+
+.connect-events dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.connect-note,
+.connect-help {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.connect-other {
+  align-self: center;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.connect-footer {
+  padding: 0 24px 32px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.connect-footer a {
+  color: var(--ink-2);
+}
