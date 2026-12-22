@@ -1,0 +1,66 @@
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--rule-2);
+  border-radius: 6px;
+  background: var(--key-face);
+  color: var(--ink);
+  font: 500 15px/1 var(--f-display);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow-key);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.key:hover {
+  transform: translateY(-1px);
+}
+
+.key:active {
+  transform: translateY(3px);
+  box-shadow: var(--shadow-key-press);
+}
+
+.key.p {
+  background: var(--accent);
+  border-color: var(--accent-edge);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-key-accent);
+}
+
+.key.p:active {
+  box-shadow: var(--shadow-key-press);
+}
+
+.key.q {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+}
+
+.key.q:hover {
+  background: var(--paper-3);
+  transform: none;
+}
+
+.key.d {
+  color: var(--error);
+}
+
+.key.lg {
+  min-height: 48px;
+}
+
+.key:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}

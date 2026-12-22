@@ -1,0 +1,63 @@
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.site-header-plain {
+  border-bottom: 0;
+  background: transparent;
+}
+
+.site-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header-narrow {
+  max-width: 880px;
+}
+
+.site-header-start,
+.site-header-end {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  font: 600 20px/1 var(--f-display);
+  letter-spacing: -0.028em;
+  text-decoration: none;
+}
+
+.account-name {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav:hover {
+  background: var(--paper-3);
+}
+
+.nav[aria-current] {
+  color: var(--ink);
+  background: var(--paper-3);
+}
