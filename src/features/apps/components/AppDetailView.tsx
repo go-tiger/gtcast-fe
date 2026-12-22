@@ -1,0 +1,89 @@
+'use client';
+
+import { useParams } from 'next/navigation';
+import { useCallback, useState } from 'react';
+import ApiKeySection from '@/features/apps/components/detail/ApiKeySection';
+import AppTitle from '@/features/apps/components/detail/AppTitle';
+import ConnectLinkSection from '@/features/apps/components/detail/ConnectLinkSection';
+import DeleteSection from '@/features/apps/components/detail/DeleteSection';
+import EventPanel from '@/features/apps/components/detail/EventPanel';
+import StreamerSection from '@/features/apps/components/detail/StreamerSection';
+import WebhookSection from '@/features/apps/components/detail/WebhookSection';
+import { type AppDetail, fetchApp, fetchAppStreamers } from '@/features/apps/lib/apps';
+import Button from '@/shared/components/Button';
+import ErrorPanel from '@/shared/components/ErrorPanel';
+import Skeleton from '@/shared/components/Skeleton';
+import { ApiError } from '@/shared/lib/api';
+import { useLoad } from '@/shared/lib/use-load';
+
+export default function AppDetailView() {
+  const { id } = useParams<{ id: string }>();
+  return <AppDetailContent key={id} id={id} />;
+}
+
+function AppDetailContent({ id }: { id: string }) {
+  const load = useCallback(
+    () => Promise.all([fetchApp(id), fetchAppStreamers(id)]).then(([app, streamers]) => ({ app, streamers })),
+    [id]
+  );
+  const { state, retry, update } = useLoad(load);
+  const [deletedName, setDeletedName] = useState<string | null>(null);
+
+  if (deletedName !== null) {
+    return (
+      <main className='page deleted'>
+        <h1 className='page-title'>{deletedName} 앱을 지웠어요</h1>
+        <p>이 앱의 API 키, 웹훅, 연결 링크는 이제 쓸 수 없어요. 붙어 있던 소켓도 끊었어요.</p>
+        <Button href='/apps'>내 앱으로</Button>
+      </main>
+    );
+  }
+
+  if (state.status === 'loading') {
+    return (
+      <main className='page page-detail'>
+        <Skeleton />
+      </main>
+    );
+  }
+
+  if (state.status === 'error') {
+    const missing = state.error instanceof ApiError && state.error.status === 404;
+    return (
+      <main className={missing ? 'page deleted' : 'page page-detail'}>
+        {missing ? (
+          <>
+            <h1 className='page-title'>찾을 수 없는 앱이에요</h1>
+            <Button href='/apps'>내 앱으로</Button>
+          </>
+        ) : (
+          <ErrorPanel
+            title='앱을 불러오지 못했어요'
+            description='서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.'
+            onRetry={retry}
+          />
+        )}
+      </main>
+    );
+  }
+
+  const { app, streamers } = state.data;
+  const streamerCount = new Set(streamers.map(row => row.streamerId)).size;
+  const patch = (change: Partial<AppDetail>) => update(data => ({ ...data, app: { ...data.app, ...change } }));
+
+  return (
+    <main className='page page-detail'>
+      <AppTitle app={app} onRenamed={name => patch({ name })} />
+      <div className='detail-columns'>
+        <div className='detail-main'>
+          <ApiKeySection app={app} onRotated={apiKeyPrefix => patch({ apiKeyPrefix })} />
+          <WebhookSection app={app} onChanged={webhookUrl => patch({ webhookUrl })} />
+          <ConnectLinkSection connectPath={app.connectPath} />
+          <StreamerSection streamers={streamers} count={streamerCount} />
+          <DeleteSection app={app} streamerCount={streamerCount} onDeleted={() => setDeletedName(app.name)} />
+        </div>
+        <EventPanel />
+      </div>
+    </main>
+  );
+}

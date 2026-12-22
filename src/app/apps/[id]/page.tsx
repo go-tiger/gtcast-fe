@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import AppDetailView from '@/features/apps/components/AppDetailView';
 import DeveloperAccount from '@/features/auth/components/DeveloperAccount';
 import DeveloperHeader from '@/shared/components/DeveloperHeader';
 
@@ -10,9 +12,9 @@ export default function AppDetailPage() {
   return (
     <>
       <DeveloperHeader account={<DeveloperAccount />} />
-      <main className='page page-detail'>
-        <h1 className='page-title'>앱 상세</h1>
-      </main>
+      <Suspense>
+        <AppDetailView />
+      </Suspense>
     </>
   );
 }
