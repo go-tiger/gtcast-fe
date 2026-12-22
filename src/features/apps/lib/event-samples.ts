@@ -1,4 +1,4 @@
-import type { EventType } from '@/features/apps/lib/apps';
+import type { EventType } from '@/shared/lib/events';
 
 function sample(type: EventType, at: string, fields: object): string {
   return JSON.stringify({ id: '1024', platform: 'chzzk', streamerId: '7', type, at, ...fields }, null, 2);

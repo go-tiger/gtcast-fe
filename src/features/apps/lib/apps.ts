@@ -1,16 +1,8 @@
 import { apiFetch, jsonBody } from '@/shared/lib/api';
-import { API_URL } from '@/shared/lib/site';
+import type { EventType, Platform } from '@/shared/lib/events';
 
 export const APP_LIMIT = 10;
 export const APP_NAME_MAX = 50;
-
-export type EventType = 'chat' | 'donation' | 'subscription';
-
-export const EVENT_LABELS: Record<EventType, string> = {
-  chat: '채팅',
-  donation: '후원',
-  subscription: '구독',
-};
 
 export type App = {
   id: string;
@@ -21,12 +13,12 @@ export type App = {
   createdAt: string;
 };
 
-export type AppDetail = App & { connectPath: string };
+export type AppDetail = App & { connectUrl: string };
 
 export type AppStreamer = {
   streamerId: string;
   channelName: string;
-  platform: 'chzzk' | 'soop';
+  platform: Platform;
   events: EventType[];
   grantedAt: string;
 };
@@ -64,8 +56,4 @@ export function updateWebhook(
 
 export function deleteApp(id: string): Promise<void> {
   return apiFetch(`/dev/apps/${id}`, { method: 'DELETE' });
-}
-
-export function connectUrl(connectPath: string): string {
-  return new URL(connectPath, API_URL).toString();
 }

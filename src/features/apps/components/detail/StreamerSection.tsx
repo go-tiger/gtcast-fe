@@ -1,8 +1,7 @@
-import { type AppStreamer, EVENT_LABELS } from '@/features/apps/lib/apps';
+import type { AppStreamer } from '@/features/apps/lib/apps';
 import Table, { type Column } from '@/shared/components/Table';
+import { formatEvents, PLATFORM_LABELS } from '@/shared/lib/events';
 import { formatDate } from '@/shared/lib/format';
-
-const PLATFORM_LABELS = { chzzk: '치지직', soop: 'SOOP' };
 
 const COLUMNS: Column<AppStreamer>[] = [
   { key: 'channel', header: '채널', rowHeader: true, width: '30%', render: row => row.channelName },
@@ -11,7 +10,7 @@ const COLUMNS: Column<AppStreamer>[] = [
     key: 'events',
     header: '허용한 이벤트',
     width: '30%',
-    render: row => row.events.map(event => EVENT_LABELS[event]).join(', '),
+    render: row => formatEvents(row.events),
   },
   { key: 'granted', header: '허용한 날', width: '24%', numeric: true, render: row => formatDate(row.grantedAt) },
 ];

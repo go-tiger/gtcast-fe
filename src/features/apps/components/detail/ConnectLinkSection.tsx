@@ -1,10 +1,7 @@
-import { connectUrl } from '@/features/apps/lib/apps';
 import Button from '@/shared/components/Button';
 import CopyButton from '@/shared/components/CopyButton';
 
-export default function ConnectLinkSection({ connectPath }: { connectPath: string }) {
-  const url = connectUrl(connectPath);
-
+export default function ConnectLinkSection({ url }: { url: string }) {
   return (
     <section className='detail-section' aria-labelledby='section-link'>
       <h2 id='section-link'>스트리머 연결 링크</h2>

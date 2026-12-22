@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function ConnectPage() {
   return (
     <>
-      <StreamerHeader plain />
+      <StreamerHeader variant='connect' />
       <main className='page page-connect'>
         <h1 className='page-title page-title-connect'>앱 허용</h1>
       </main>

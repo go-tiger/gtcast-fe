@@ -78,7 +78,7 @@ function AppDetailContent({ id }: { id: string }) {
         <div className='detail-main'>
           <ApiKeySection app={app} onRotated={apiKeyPrefix => patch({ apiKeyPrefix })} />
           <WebhookSection app={app} onChanged={webhookUrl => patch({ webhookUrl })} />
-          <ConnectLinkSection connectPath={app.connectPath} />
+          <ConnectLinkSection url={app.connectUrl} />
           <StreamerSection streamers={streamers} count={streamerCount} />
           <DeleteSection app={app} streamerCount={streamerCount} onDeleted={() => setDeletedName(app.name)} />
         </div>

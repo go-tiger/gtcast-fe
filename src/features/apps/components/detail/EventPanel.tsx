@@ -1,6 +1,6 @@
-import { EVENT_LABELS, type EventType } from '@/features/apps/lib/apps';
 import { EVENT_SAMPLES } from '@/features/apps/lib/event-samples';
 import CodeTabs from '@/shared/components/CodeTabs';
+import { EVENT_LABELS, type EventType } from '@/shared/lib/events';
 
 const TABS = (Object.keys(EVENT_LABELS) as EventType[]).map(type => ({
   id: type,
