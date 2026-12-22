@@ -9,8 +9,8 @@ export type Developer = {
   channelName: string;
 };
 
-export function fetchDeveloper(): Promise<Developer> {
-  return apiFetch<Developer>('/dev/me');
+export function fetchDeveloper(loginPath?: string | null): Promise<Developer> {
+  return apiFetch<Developer>('/dev/me', undefined, loginPath);
 }
 
 export function logoutDeveloper(): Promise<void> {
