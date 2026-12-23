@@ -9,7 +9,10 @@ const NOTICES: Record<string, string> = {
 };
 
 export default function FromNotice() {
-  const from = useSearchParams().get('from') ?? '';
+  const searchParams = useSearchParams();
+  if (searchParams.get('error') === 'github')
+    return <StatusLine tone='error'>GitHub 로그인을 마치지 못했어요. 다시 시도해 주세요</StatusLine>;
+  const from = searchParams.get('from') ?? '';
   if (!Object.hasOwn(NOTICES, from)) return null;
   return <StatusLine tone='accent'>{NOTICES[from]}</StatusLine>;
 }

@@ -6,7 +6,9 @@ export const STREAMER_LOGIN_URL = `${API_URL}/login/streamer`;
 
 export type Developer = {
   id: string;
-  channelName: string;
+  githubLogin: string;
+  name: string | null;
+  avatarUrl: string | null;
 };
 
 export function fetchDeveloper(loginPath?: string | null): Promise<Developer> {

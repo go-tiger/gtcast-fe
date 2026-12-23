@@ -299,6 +299,11 @@
   background: var(--accent-wash);
 }
 
+.status-line-error {
+  border-color: var(--error);
+  background: var(--error-wash);
+}
+
 .t td.title,
 .t tbody th a {
   font: 500 16px/1.3 var(--f-display);

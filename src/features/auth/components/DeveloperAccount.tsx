@@ -37,9 +37,11 @@ export default function DeveloperAccount() {
 
   if (!developer) return null;
 
+  const displayName = developer.name || developer.githubLogin;
+
   return (
     <>
-      <span className='account-name' title={developer.channelName}>{developer.channelName}</span>
+      <span className='account-name' title={displayName}>{displayName}</span>
       {failed && (
         <span className='account-name' role='alert'>
           로그아웃하지 못했어요

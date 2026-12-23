@@ -9,10 +9,10 @@ export default function LoginChoices() {
         <p>앱을 만들고 API 키를 받아요. 스트리머가 허용하면 그 방송의 이벤트가 내 서버로 와요.</p>
         <ul>
           <li>앱은 10개까지 만들 수 있어요</li>
-          <li>치지직 로그인은 본인 확인에만 쓰고 토큰은 저장하지 않아요</li>
+          <li>GitHub 로그인은 본인 확인에만 쓰고 토큰은 저장하지 않아요</li>
         </ul>
         <Button variant='primary' size='large' href={DEVELOPER_LOGIN_URL}>
-          치지직으로 개발자 로그인
+          GitHub으로 개발자 로그인
         </Button>
       </section>
       <section className='login-column' aria-labelledby='login-streamer'>
