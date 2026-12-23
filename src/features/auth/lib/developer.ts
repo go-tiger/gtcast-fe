@@ -9,6 +9,7 @@ export type Developer = {
   githubLogin: string;
   name: string | null;
   avatarUrl: string | null;
+  isAdmin: boolean;
 };
 
 export function fetchDeveloper(loginPath?: string | null): Promise<Developer> {

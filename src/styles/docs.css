@@ -42,8 +42,8 @@
 }
 
 .docs-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1px;
   margin: 0;
   padding: 0;
@@ -55,6 +55,7 @@
 }
 
 .docs-steps li {
+  flex: 1 1 280px;
   display: flex;
   flex-direction: column;
   gap: 6px;

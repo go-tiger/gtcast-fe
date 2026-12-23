@@ -8,6 +8,8 @@ import ConfirmPanel from '@/shared/components/ConfirmPanel';
 import OneTimeSecret from '@/shared/components/OneTimeSecret';
 import { useSecret } from '@/shared/lib/use-secret';
 
+const KEY_PREFIX_LENGTH = 8;
+
 type Props = {
   app: AppDetail;
   onRotated: (prefix: string) => void;
@@ -25,10 +27,10 @@ export default function ApiKeySection({ app, onRotated }: Props) {
     try {
       const next = await rotateAppKey(app.id);
       setApiKey(next.apiKey);
-      onRotated(next.apiKey.slice(0, app.apiKeyPrefix.length));
+      onRotated(next.apiKey.slice(0, KEY_PREFIX_LENGTH));
       setConfirming(false);
     } catch (failure) {
-      setFailed(errorMessage(failure, '키를 재발급하지 못했어요. 다시 시도해 주세요.'));
+      setFailed(errorMessage(failure, app.hasKey ? '키를 재발급하지 못했어요. 다시 시도해 주세요.' : '키를 발급하지 못했어요. 다시 시도해 주세요.'));
     } finally {
       setPending(false);
     }
@@ -37,20 +39,25 @@ export default function ApiKeySection({ app, onRotated }: Props) {
   return (
     <section className='detail-section' aria-labelledby='section-key'>
       <h2 id='section-key'>API 키</h2>
-      <div className='detail-row'>
-        <div>
-          <span className='key-prefix'>
-            {app.apiKeyPrefix}
-            <span className='off'>••••••••••••</span>
-          </span>
-          <span className='detail-hint'>키 전체는 만들 때 한 번만 보여요.</span>
+      {app.hasKey ? (
+        <div className='detail-row'>
+          <div>
+            <span className='key-prefix'>
+              {app.apiKeyPrefix}
+              <span className='off'>••••••••••••</span>
+            </span>
+            <span className='detail-hint'>키 전체는 발급할 때 한 번만 보여요.</span>
+          </div>
+          <Button onClick={() => setConfirming(true)}>키 재발급</Button>
         </div>
-        <Button
-          onClick={() => setConfirming(true)}
-        >
-          키 재발급
-        </Button>
-      </div>
+      ) : (
+        <div className='detail-row'>
+          <p className='detail-text'>승인됐어요. 키를 발급해 서버에 저장해 두세요.</p>
+          <Button variant='primary' disabled={pending} onClick={handleRotate}>
+            {pending ? '발급 중…' : '키 발급'}
+          </Button>
+        </div>
+      )}
       {confirming && (
         <ConfirmPanel
           destructive
@@ -70,7 +77,7 @@ export default function ApiKeySection({ app, onRotated }: Props) {
         </p>
       )}
       {apiKey && (
-        <OneTimeSecret message='새 키예요. 지금 한 번만 보여요.' value={apiKey} onDismiss={() => setApiKey(null)} />
+        <OneTimeSecret message='API 키예요. 지금 한 번만 보여요.' value={apiKey} onDismiss={() => setApiKey(null)} />
       )}
     </section>
   );

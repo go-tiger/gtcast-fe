@@ -3,11 +3,27 @@ import type { EventType, Platform } from '@/shared/lib/events';
 
 export const APP_LIMIT = 10;
 export const APP_NAME_MAX = 50;
+export const APP_PURPOSE_MIN = 10;
+export const APP_PURPOSE_MAX = 500;
+
+export type AppStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
+
+export const APP_STATUSES: Record<AppStatus, { label: string; className: string }> = {
+  pending: { label: '심사 중', className: 'off' },
+  approved: { label: '사용 중', className: 'on' },
+  rejected: { label: '거절됨', className: 'failed' },
+  suspended: { label: '정지됨', className: 'failed' },
+};
 
 export type App = {
   id: string;
   name: string;
-  apiKeyPrefix: string;
+  status: AppStatus;
+  purpose: string;
+  reviewNote: string | null;
+  reviewedAt: string | null;
+  hasKey: boolean;
+  apiKeyPrefix: string | null;
   webhookUrl: string | null;
   streamerCount: number;
   createdAt: string;
@@ -27,8 +43,8 @@ export function fetchApps(): Promise<App[]> {
   return apiFetch('/dev/apps');
 }
 
-export function createApp(name: string): Promise<{ id: string; name: string; apiKey: string }> {
-  return apiFetch('/dev/apps', jsonBody('POST', { name }));
+export function createApp(name: string, purpose: string): Promise<AppDetail> {
+  return apiFetch('/dev/apps', jsonBody('POST', { name, purpose }));
 }
 
 export function fetchApp(id: string): Promise<AppDetail> {
@@ -41,6 +57,10 @@ export function fetchAppStreamers(id: string): Promise<AppStreamer[]> {
 
 export function renameApp(id: string, name: string): Promise<AppDetail> {
   return apiFetch(`/dev/apps/${id}`, jsonBody('PATCH', { name }));
+}
+
+export function updatePurpose(id: string, purpose: string): Promise<AppDetail> {
+  return apiFetch(`/dev/apps/${id}`, jsonBody('PATCH', { purpose }));
 }
 
 export function rotateAppKey(id: string): Promise<{ id: string; apiKey: string }> {

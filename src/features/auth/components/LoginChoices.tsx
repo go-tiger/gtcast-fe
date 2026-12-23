@@ -6,7 +6,7 @@ export default function LoginChoices() {
     <div className='login-split'>
       <section className='login-column' aria-labelledby='login-developer'>
         <h2 id='login-developer'>개발자</h2>
-        <p>앱을 만들고 API 키를 받아요. 스트리머가 허용하면 그 방송의 이벤트가 내 서버로 와요.</p>
+        <p>앱을 신청하고 승인되면 API 키를 받아요. 스트리머가 허용하면 그 방송의 이벤트가 내 서버로 와요.</p>
         <ul>
           <li>앱은 10개까지 만들 수 있어요</li>
           <li>GitHub 로그인은 본인 확인에만 쓰고 토큰은 저장하지 않아요</li>

@@ -4,25 +4,23 @@ import Link from 'next/link';
 import { useState } from 'react';
 import CreateAppForm from '@/features/apps/components/CreateAppForm';
 import SocketQuickstart from '@/features/apps/components/SocketQuickstart';
-import { type App, APP_LIMIT, fetchApps } from '@/features/apps/lib/apps';
+import { type App, APP_LIMIT, APP_STATUSES, fetchApps } from '@/features/apps/lib/apps';
 import Button from '@/shared/components/Button';
-import ConfirmPanel from '@/shared/components/ConfirmPanel';
 import EmptyState from '@/shared/components/EmptyState';
 import ErrorPanel from '@/shared/components/ErrorPanel';
-import OneTimeSecret from '@/shared/components/OneTimeSecret';
 import Skeleton from '@/shared/components/Skeleton';
+import StatusLine from '@/shared/components/StatusLine';
 import Table, { type Column } from '@/shared/components/Table';
 import { formatDate } from '@/shared/lib/format';
 import { errorMessage } from '@/shared/lib/api';
 import { useLoad } from '@/shared/lib/use-load';
-import { useSecret } from '@/shared/lib/use-secret';
 
 const COLUMNS: Column<App>[] = [
   {
     key: 'name',
     header: '이름',
     rowHeader: true,
-    width: '26%',
+    width: '24%',
     render: app => (
       <Link className='wrap-any' href={`/apps/view?id=${app.id}`}>
         {app.name}
@@ -30,15 +28,22 @@ const COLUMNS: Column<App>[] = [
     ),
   },
   {
+    key: 'status',
+    header: '상태',
+    width: '12%',
+    render: app => <span className={APP_STATUSES[app.status].className}>{APP_STATUSES[app.status].label}</span>,
+  },
+  {
     key: 'key',
     header: 'API 키',
-    width: '20%',
-    render: app => <span className='mono key-cell'>{app.apiKeyPrefix}</span>,
+    width: '14%',
+    render: app =>
+      app.apiKeyPrefix ? <span className='mono key-cell'>{app.apiKeyPrefix}</span> : <span className='off'>없음</span>,
   },
   {
     key: 'webhook',
     header: '웹훅',
-    width: '26%',
+    width: '22%',
     render: app =>
       app.webhookUrl ? <span className='hook-url'>{app.webhookUrl}</span> : <span className='off'>꺼짐</span>,
   },
@@ -49,16 +54,13 @@ const COLUMNS: Column<App>[] = [
 export default function MyApps() {
   const { state, reload, retry } = useLoad(fetchApps);
   const [creating, setCreating] = useState(false);
-  const [created, setCreated] = useSecret<{ name: string; apiKey: string }>();
+  const [requested, setRequested] = useState(false);
 
   const apps = state.status === 'ready' ? state.data : null;
   const full = !!apps && apps.length >= APP_LIMIT;
 
-  const [discarding, setDiscarding] = useState(false);
-
   function openForm() {
-    setDiscarding(false);
-    setCreated(null);
+    setRequested(false);
     setCreating(true);
   }
 
@@ -74,7 +76,7 @@ export default function MyApps() {
           )}
         </div>
         <div className='apps-head-action'>
-          <Button variant='primary' disabled={!apps || full} onClick={created ? () => setDiscarding(true) : openForm}>
+          <Button variant='primary' disabled={!apps || full} onClick={openForm}>
             앱 만들기
           </Button>
           {full && (
@@ -83,38 +85,18 @@ export default function MyApps() {
         </div>
       </div>
 
-      {discarding && created && (
-        <ConfirmPanel
-          destructive
-          message='아직 복사 안 했으면 지금 복사하세요. 새 앱을 만들면 이 키는 다시 볼 수 없어요.'
-          confirmLabel='새 앱 만들기'
-          onConfirm={openForm}
-          onCancel={() => setDiscarding(false)}
-        />
-      )}
-
       {creating && (
         <CreateAppForm
           onCancel={() => setCreating(false)}
-          onCreated={app => {
+          onCreated={() => {
             setCreating(false);
-            setCreated(app);
+            setRequested(true);
             reload();
           }}
         />
       )}
 
-      {created && (
-        <OneTimeSecret
-          title={`${created.name} 앱을 만들었어요`}
-          message='API 키는 지금 한 번만 보여요. 안전한 곳에 저장해 두세요. 잃어버리면 앱 상세에서 다시 발급할 수 있어요.'
-          value={created.apiKey}
-          onDismiss={() => {
-            setDiscarding(false);
-            setCreated(null);
-          }}
-        />
-      )}
+      <StatusLine tone='accent'>{requested && '심사를 신청했어요. 승인되면 키를 받을 수 있어요'}</StatusLine>
 
       {state.status === 'loading' && <Skeleton />}
       {state.status === 'error' && (
@@ -125,10 +107,10 @@ export default function MyApps() {
         />
       )}
       {apps && apps.length > 0 && <Table columns={COLUMNS} rows={apps} rowKey={app => app.id} minWidth={720} />}
-      {apps && apps.length === 0 && !creating && !created && (
+      {apps && apps.length === 0 && !creating && (
         <EmptyState
           title='아직 앱이 없어요'
-          description='앱을 만들면 API 키와 스트리머 연결 링크가 생겨요. 스트리머가 링크에서 허용하면 그 방송의 채팅, 후원, 구독 이벤트를 받을 수 있어요.'
+          description='앱을 신청해 승인되면 API 키를 받을 수 있어요. 스트리머가 링크에서 허용하면 그 방송의 채팅, 후원, 구독 이벤트를 받을 수 있어요.'
           action={
             <Button variant='primary' onClick={openForm}>
               첫 앱 만들기

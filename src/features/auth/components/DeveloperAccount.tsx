@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { type Developer, fetchDeveloper, logoutDeveloper } from '@/features/auth/lib/developer';
 import Button from '@/shared/components/Button';
+import NavLink from '@/shared/components/NavLink';
 
 export default function DeveloperAccount() {
   const router = useRouter();
@@ -41,6 +42,7 @@ export default function DeveloperAccount() {
 
   return (
     <>
+      {developer.isAdmin && <NavLink href='/admin'>운영</NavLink>}
       <span className='account-name' title={displayName}>{displayName}</span>
       {failed && (
         <span className='account-name' role='alert'>

@@ -8,6 +8,8 @@ import ConnectLinkSection from '@/features/apps/components/detail/ConnectLinkSec
 import DeleteSection from '@/features/apps/components/detail/DeleteSection';
 import DeliverySection from '@/features/apps/components/detail/DeliverySection';
 import EventPanel from '@/features/apps/components/detail/EventPanel';
+import LockedSection from '@/features/apps/components/detail/LockedSection';
+import StatusPanel from '@/features/apps/components/detail/StatusPanel';
 import StreamerSection from '@/features/apps/components/detail/StreamerSection';
 import WebhookSection from '@/features/apps/components/detail/WebhookSection';
 import { type AppDetail, fetchApp, fetchAppStreamers } from '@/features/apps/lib/apps';
@@ -73,16 +75,28 @@ function AppDetailContent({ id }: { id: string }) {
 
   const { app, streamers } = state.data;
   const streamerCount = new Set(streamers.map(row => row.streamerId)).size;
+  const approved = app.status === 'approved';
   const patch = (change: Partial<AppDetail>) => update(data => ({ ...data, app: { ...data.app, ...change } }));
 
   return (
     <main id='main' tabIndex={-1} className='page page-detail'>
       <AppTitle app={app} onRenamed={name => patch({ name })} />
+      <StatusPanel app={app} onResubmitted={next => patch(next)} />
       <div className='detail-columns'>
         <div className='detail-main'>
-          <ApiKeySection app={app} onRotated={apiKeyPrefix => patch({ apiKeyPrefix })} />
-          <WebhookSection app={app} onChanged={webhookUrl => patch({ webhookUrl })} />
-          <DeliverySection appId={app.id} enabled={app.webhookUrl !== null} />
+          {approved ? (
+            <>
+              <ApiKeySection app={app} onRotated={apiKeyPrefix => patch({ apiKeyPrefix, hasKey: true })} />
+              <WebhookSection app={app} onChanged={webhookUrl => patch({ webhookUrl })} />
+              <DeliverySection appId={app.id} enabled={app.webhookUrl !== null} />
+            </>
+          ) : (
+            <>
+              <LockedSection title='API 키' />
+              <LockedSection title='웹훅' />
+              <LockedSection title='웹훅 전송 기록' />
+            </>
+          )}
           <ConnectLinkSection url={app.connectUrl} />
           <StreamerSection streamers={streamers} count={streamerCount} />
           <DeleteSection app={app} streamerCount={streamerCount} onDeleted={() => setDeletedName(app.name)} />

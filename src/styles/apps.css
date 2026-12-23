@@ -36,6 +36,10 @@
   background: var(--paper-2);
 }
 
+.create-form .field:has(textarea) {
+  flex-basis: 100%;
+}
+
 .create-form .field {
   flex: 1 1 280px;
 }
@@ -44,10 +48,6 @@
   display: flex;
   gap: 8px;
   padding-top: 24px;
-}
-
-.apps-list > .secret {
-  padding: 20px;
 }
 
 .key-cell {
@@ -318,6 +318,54 @@
 .event-headers dd {
   margin: 0;
   color: var(--g-muted);
+}
+
+.status-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  background: var(--paper-2);
+}
+
+.status-panel-error {
+  border-color: var(--error);
+  background: var(--error-wash);
+}
+
+.status-panel .field {
+  align-self: stretch;
+}
+
+.status-panel h2 {
+  margin: 0;
+  font: 600 18px/1.3 var(--f-display);
+}
+
+.status-panel p {
+  margin: 0;
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+
+.purpose-cell {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .deleted {

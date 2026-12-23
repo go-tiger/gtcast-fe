@@ -28,6 +28,24 @@
   font: 16px var(--f-body);
 }
 
+.in.in-area {
+  padding: 8px 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.field-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field-count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
 .in.mono {
   font-family: var(--f-mono);
 }

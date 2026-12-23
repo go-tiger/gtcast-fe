@@ -24,6 +24,7 @@ function ConnectContent({ appId, returned }: { appId: string; returned: boolean 
   const { state, reload, retry } = useLoad(load);
   const channel = state.status === 'ready' ? state.data.streamer?.channelName : undefined;
   const missing = state.status === 'error' && state.error instanceof ApiError && state.error.status === 404;
+  const unavailable = state.status === 'error' && state.error instanceof ApiError && state.error.status === 403;
 
   return (
     <div className='connect-screen'>
@@ -41,7 +42,13 @@ function ConnectContent({ appId, returned }: { appId: string; returned: boolean 
               <p>링크가 잘못됐거나 개발자가 앱을 지웠어요. 링크를 보낸 사람에게 다시 물어봐 주세요.</p>
             </div>
           )}
-          {state.status === 'error' && !missing && (
+          {unavailable && (
+            <div className='connect-result'>
+              <h1 className='page-title page-title-connect'>{errorMessage(state.error)}</h1>
+              <p>링크를 보낸 사람에게 다시 물어봐 주세요.</p>
+            </div>
+          )}
+          {state.status === 'error' && !missing && !unavailable && (
             <ErrorPanel
               title='앱 정보를 불러오지 못했어요'
               description={errorMessage(state.error)}
