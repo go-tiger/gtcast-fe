@@ -2,10 +2,18 @@ import { apiFetch, jsonBody, STREAMER_LOGIN_PATH } from '@/shared/lib/api';
 import type { EventType, Platform } from '@/shared/lib/events';
 import { API_URL } from '@/shared/lib/site';
 
+export type StreamerAccountInfo = {
+  id: string;
+  platform: Platform;
+  channelId: string;
+  channelName: string;
+  connectedAt: string;
+};
+
 export type StreamerMe = {
   id: string;
-  channelName: string;
-  accounts: { platform: Platform; channelName: string; connectedAt: string }[];
+  displayName: string;
+  accounts: StreamerAccountInfo[];
 };
 
 export type StreamerGrant = {
@@ -19,7 +27,7 @@ export type StreamerGrant = {
 
 export type ConnectState = {
   app: { id: string; name: string; developerName: string | null };
-  streamer: { channelName: string } | null;
+  streamer: { displayName: string; accounts: { platform: Platform; channelName: string }[] } | null;
   canAllow: boolean;
   grant: { grantedAt: string } | null;
 };
@@ -47,6 +55,12 @@ export function allowApp(appId: string): Promise<{ grantedAt: string }> {
   return apiFetch(`/streamer/apps/${encodeURIComponent(appId)}/grant`, jsonBody('POST', {}), null);
 }
 
+export function removeAccount(accountId: string): Promise<void> {
+  return apiFetch(`/streamer/accounts/${accountId}`, { method: 'DELETE' }, STREAMER_LOGIN_PATH);
+}
+
+export const CHZZK_LINK_URL = `${API_URL}/platforms/chzzk/connect?purpose=link`;
+
 export function chzzkConnectUrl(appId: string): string {
-  return `${API_URL}/platforms/chzzk/connect?purpose=streamer&appId=${encodeURIComponent(appId)}`;
+  return `${API_URL}/platforms/chzzk/connect?appId=${encodeURIComponent(appId)}`;
 }

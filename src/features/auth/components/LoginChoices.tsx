@@ -25,6 +25,7 @@ export default function LoginChoices() {
         <Button size='large' href={STREAMER_LOGIN_URL}>
           치지직으로 스트리머 로그인
         </Button>
+        <span className='field-help'>숲, 씨미는 준비 중이에요</span>
       </section>
     </div>
   );

@@ -74,7 +74,7 @@ function AppDetailContent({ id }: { id: string }) {
   }
 
   const { app, streamers } = state.data;
-  const streamerCount = new Set(streamers.map(row => row.streamerId)).size;
+  const streamerCount = streamers.length;
   const approved = app.status === 'approved';
   const patch = (change: Partial<AppDetail>) => update(data => ({ ...data, app: { ...data.app, ...change } }));
 

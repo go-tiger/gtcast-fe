@@ -48,3 +48,13 @@ requests.get("${API_URL}/streamers", headers=headers)
 sio.connect("${API_URL}", auth={"apiKey": api_key}, headers={"User-Agent": "my-app/1.0"})`;
 
 export const GO_USER_AGENT_EXAMPLE = `req.Header.Set("User-Agent", "my-app/1.0")`;
+
+export const STREAMERS_EXAMPLE = `[
+  {
+    "id": "1",
+    "displayName": "방송 채널",
+    "accounts": [{ "platform": "chzzk", "channelId": "0123456789abcdef", "channelName": "방송 채널" }],
+    "events": ["chat", "donation", "subscription"],
+    "grantedAt": "2026-12-23T07:00:00.000Z"
+  }
+]`;

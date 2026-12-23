@@ -1,5 +1,5 @@
 export type EventType = 'chat' | 'donation' | 'subscription';
-export type Platform = 'chzzk' | 'soop';
+export type Platform = 'chzzk' | 'soop' | 'cime';
 
 export const EVENT_LABELS: Record<EventType, string> = {
   chat: '채팅',
@@ -9,7 +9,8 @@ export const EVENT_LABELS: Record<EventType, string> = {
 
 export const PLATFORM_LABELS: Record<Platform, string> = {
   chzzk: '치지직',
-  soop: 'SOOP',
+  soop: '숲',
+  cime: '씨미',
 };
 
 export function formatEvents(events: EventType[]): string {

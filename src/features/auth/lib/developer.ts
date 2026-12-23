@@ -2,7 +2,7 @@ import { apiFetch } from '@/shared/lib/api';
 import { API_URL } from '@/shared/lib/site';
 
 export const DEVELOPER_LOGIN_URL = `${API_URL}/login/developer`;
-export const STREAMER_LOGIN_URL = `${API_URL}/login/streamer`;
+export const STREAMER_LOGIN_URL = `${API_URL}/login/streamer?platform=chzzk`;
 
 export type Developer = {
   id: string;

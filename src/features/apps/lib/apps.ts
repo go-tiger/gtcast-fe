@@ -32,9 +32,9 @@ export type App = {
 export type AppDetail = App & { connectUrl: string };
 
 export type AppStreamer = {
-  streamerId: string;
-  channelName: string;
-  platform: Platform;
+  id: string;
+  displayName: string;
+  accounts: { platform: Platform; channelId: string; channelName: string }[];
   events: EventType[];
   grantedAt: string;
 };

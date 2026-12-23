@@ -2,27 +2,17 @@
 
 import { useRef } from 'react';
 import GrantRow from '@/features/streamer/components/GrantRow';
+import PlatformSection from '@/features/streamer/components/PlatformSection';
 import StreamerAccount from '@/features/streamer/components/StreamerAccount';
-import { fetchMyConnections, type StreamerMe } from '@/features/streamer/lib/streamer';
+import { fetchMyConnections } from '@/features/streamer/lib/streamer';
 import EmptyState from '@/shared/components/EmptyState';
 import ErrorPanel from '@/shared/components/ErrorPanel';
 import Skeleton from '@/shared/components/Skeleton';
 import StatusLine from '@/shared/components/StatusLine';
 import StreamerHeader from '@/shared/components/StreamerHeader';
-import Table, { type Column } from '@/shared/components/Table';
 import { errorMessage } from '@/shared/lib/api';
-import { PLATFORM_LABELS } from '@/shared/lib/events';
-import { formatDate } from '@/shared/lib/format';
 import { useLoad } from '@/shared/lib/use-load';
 import { useSecret } from '@/shared/lib/use-secret';
-
-type Account = StreamerMe['accounts'][number];
-
-const COLUMNS: Column<Account>[] = [
-  { key: 'platform', header: '플랫폼', width: '30%', render: account => PLATFORM_LABELS[account.platform] },
-  { key: 'channel', header: '채널', width: '40%', rowHeader: true, render: account => account.channelName },
-  { key: 'date', header: '연결한 날', width: '30%', numeric: true, render: account => formatDate(account.connectedAt) },
-];
 
 export default function MyConnections() {
   const { state, retry, update } = useLoad(fetchMyConnections);
@@ -32,7 +22,7 @@ export default function MyConnections() {
 
   return (
     <>
-      <StreamerHeader>{data && <StreamerAccount channelName={data.me.channelName} />}</StreamerHeader>
+      <StreamerHeader>{data && <StreamerAccount displayName={data.me.displayName} />}</StreamerHeader>
       <main id='main' tabIndex={-1} className='page page-me'>
         <div>
           <h1 className='page-title'>연결 관리</h1>
@@ -50,10 +40,15 @@ export default function MyConnections() {
 
         {data && (
           <>
-            <section className='me-section' aria-labelledby='accounts'>
-              <h2 id='accounts'>연결된 계정</h2>
-              <Table columns={COLUMNS} rows={data.me.accounts} rowKey={account => account.platform} />
-            </section>
+            <PlatformSection
+              accounts={data.me.accounts}
+              onRemoved={id =>
+                update(current => ({
+                  ...current,
+                  me: { ...current.me, accounts: current.me.accounts.filter(account => account.id !== id) },
+                }))
+              }
+            />
 
             <section className='me-section' aria-labelledby='grants'>
               <div className='me-section-head'>

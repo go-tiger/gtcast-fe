@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import MyConnections from '@/features/streamer/components/MyConnections';
 
 export const metadata: Metadata = {
@@ -6,5 +7,9 @@ export const metadata: Metadata = {
 };
 
 export default function MePage() {
-  return <MyConnections />;
+  return (
+    <Suspense>
+      <MyConnections />
+    </Suspense>
+  );
 }

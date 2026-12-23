@@ -22,7 +22,7 @@ export default function ConnectView() {
 function ConnectContent({ appId, returned }: { appId: string; returned: boolean }) {
   const load = useCallback(() => fetchConnectState(appId), [appId]);
   const { state, reload, retry } = useLoad(load);
-  const channel = state.status === 'ready' ? state.data.streamer?.channelName : undefined;
+  const channel = state.status === 'ready' ? state.data.streamer?.displayName : undefined;
   const missing = state.status === 'error' && state.error instanceof ApiError && state.error.status === 404;
   const unavailable = state.status === 'error' && state.error instanceof ApiError && state.error.status === 403;
 

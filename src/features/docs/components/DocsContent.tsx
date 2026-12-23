@@ -7,6 +7,7 @@ import {
   PYTHON_USER_AGENT_EXAMPLE,
   SIGNATURE_EXAMPLE,
   SOCKET_EXAMPLE,
+  STREAMERS_EXAMPLE,
 } from '@/features/docs/lib/code-examples';
 import CodeTabs from '@/shared/components/CodeTabs';
 import { EVENT_TABS } from '@/shared/lib/event-samples';
@@ -164,10 +165,26 @@ export default function DocsContent() {
           head={['요청', '설명']}
           widths={['32%', '68%']}
           rows={[
-            ['GET /streamers', '이 앱을 허용한 스트리머 목록. id, 플랫폼, 채널, 허용한 이벤트'],
+            ['GET /streamers', '이 앱을 허용한 스트리머 목록. 스트리머 하나에 한 항목'],
             ['GET /events', '지난 이벤트, 오래된 것부터. 응답은 { items, nextAfter }'],
           ]}
         />
+        <p>
+          스트리머 하나에 여러 플랫폼이 붙을 수 있고, <span translate='no'>cast-event</span>의 <span translate='no'>platform</span>으로
+          구분해요.
+        </p>
+        <DocTable
+          head={['/streamers 필드', '설명']}
+          widths={['32%', '68%']}
+          rows={[
+            ['id', '스트리머 id. cast-event의 streamerId와 같아요'],
+            ['displayName', '스트리머 표시 이름'],
+            ['accounts', '연결한 플랫폼 계정 목록. platform, channelId, channelName'],
+            ['events', '허용한 이벤트 종류'],
+            ['grantedAt', '허용한 시각'],
+          ]}
+        />
+        <HighlightedCode code={STREAMERS_EXAMPLE} />
         <DocTable
           head={['/events 쿼리', '설명']}
           widths={['32%', '68%']}

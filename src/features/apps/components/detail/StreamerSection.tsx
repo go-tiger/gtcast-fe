@@ -4,8 +4,13 @@ import { formatEvents, PLATFORM_LABELS } from '@/shared/lib/events';
 import { formatDate } from '@/shared/lib/format';
 
 const COLUMNS: Column<AppStreamer>[] = [
-  { key: 'channel', header: '채널', rowHeader: true, width: '30%', render: row => row.channelName },
-  { key: 'platform', header: '플랫폼', width: '16%', render: row => PLATFORM_LABELS[row.platform] },
+  { key: 'name', header: '스트리머', rowHeader: true, width: '30%', render: row => row.displayName },
+  {
+    key: 'platform',
+    header: '플랫폼',
+    width: '16%',
+    render: row => [...new Set(row.accounts.map(account => PLATFORM_LABELS[account.platform]))].join(', '),
+  },
   {
     key: 'events',
     header: '허용한 이벤트',
@@ -23,7 +28,7 @@ export default function StreamerSection({ streamers, count }: { streamers: AppSt
         <span className='off'>{count}명</span>
       </div>
       {count > 0 ? (
-        <Table columns={COLUMNS} rows={streamers} rowKey={row => `${row.streamerId}:${row.platform}`} minWidth={560} />
+        <Table columns={COLUMNS} rows={streamers} rowKey={row => row.id} minWidth={560} />
       ) : (
         <p className='detail-text'>아직 허용한 스트리머가 없어요. 위 연결 링크를 스트리머에게 보내 주세요.</p>
       )}

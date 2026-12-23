@@ -24,7 +24,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
   const [allowed, setAllowed] = useState(false);
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
-  const channel = streamer?.channelName ?? '';
+  const name = streamer?.displayName ?? '';
 
   async function handleAllow() {
     setPending(true);
@@ -47,7 +47,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
       <div className='connect-result wrap-any'>
         <h1 className='page-title page-title-connect wrap-any'>허용했어요</h1>
         <p>
-          {subject(app.name)} 이제 {channel} 채널의 채팅, 후원, 구독 이벤트를 받아요. 이 창은 닫아도 돼요.
+          {subject(app.name)} 이제 {name} 계정에 연결한 플랫폼의 채팅, 후원, 구독 이벤트를 받아요. 이 창은 닫아도 돼요.
         </p>
         <Button href='/me'>연결 관리 보기</Button>
       </div>
@@ -59,7 +59,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
       <div className='connect-result wrap-any'>
         <h1 className='page-title page-title-connect wrap-any'>이미 허용한 앱이에요</h1>
         <p>
-          {topic(app.name)} {formatDateLong(grant.grantedAt)}부터 {channel} 채널의 이벤트를 받고 있어요.
+          {topic(app.name)} {formatDateLong(grant.grantedAt)}부터 {name} 계정에 연결한 플랫폼의 이벤트를 받고 있어요.
         </p>
         <Button href='/me'>연결 관리 보기</Button>
       </div>
@@ -70,7 +70,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
     <div className='connect-ask wrap-any'>
       <div className='connect-intro'>
         <h1 className='page-title page-title-connect wrap-any'>{subject(app.name)} 내 방송 이벤트를 받으려고 해요</h1>
-        <p>허용하면 이 앱이 아래 이벤트를 방송 중에 바로 받아요.</p>
+        <p>허용하면 이 앱이 아래 이벤트를 방송 중에 바로 받아요. 연결한 모든 플랫폼의 이벤트가 가고, 나중에 추가하는 플랫폼도 포함돼요.</p>
       </div>
       <dl className='connect-events'>
         {EVENT_DETAILS.map(([name, detail]) => (
@@ -86,7 +86,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
       {canAllow ? (
         <div className='connect-actions'>
           <Button variant='primary' size='large' disabled={pending} onClick={handleAllow}>
-            {pending ? '허용 중…' : `${channel} 채널로 허용`}
+            {pending ? '허용 중…' : `${name} 계정으로 허용`}
           </Button>
           <a className='connect-other' href={chzzkConnectUrl(app.id)}>
             다른 치지직 계정으로 연결

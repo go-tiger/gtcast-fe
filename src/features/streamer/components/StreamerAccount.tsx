@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { logoutStreamer } from '@/features/streamer/lib/streamer';
 import Button from '@/shared/components/Button';
 
-export default function StreamerAccount({ channelName }: { channelName: string }) {
+export default function StreamerAccount({ displayName }: { displayName: string }) {
   const router = useRouter();
   const [leaving, setLeaving] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -25,7 +25,7 @@ export default function StreamerAccount({ channelName }: { channelName: string }
 
   return (
     <>
-      <span className='account-name' title={channelName}>{channelName}</span>
+      <span className='account-name' title={displayName}>{displayName}</span>
       {failed && (
         <span className='account-name' role='alert'>
           로그아웃하지 못했어요
