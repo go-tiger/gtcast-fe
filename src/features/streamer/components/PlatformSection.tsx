@@ -2,6 +2,8 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import SoopVerify from '@/features/soop/components/SoopVerify';
+import { SOOP_LINK_FLOW } from '@/features/soop/lib/soop';
 import AccountRow from '@/features/streamer/components/AccountRow';
 import { CHZZK_LINK_URL, type StreamerAccountInfo } from '@/features/streamer/lib/streamer';
 import Button from '@/shared/components/Button';
@@ -17,9 +19,10 @@ const LINK_ERRORS: Record<string, string> = {
 type Props = {
   accounts: StreamerAccountInfo[];
   onRemoved: (id: string) => void;
+  onLinked: () => void;
 };
 
-export default function PlatformSection({ accounts, onRemoved }: Props) {
+export default function PlatformSection({ accounts, onRemoved, onLinked }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [linked] = useState(() => searchParams.get('linked') === 'chzzk');
@@ -28,6 +31,9 @@ export default function PlatformSection({ accounts, onRemoved }: Props) {
   );
   const [removed, setRemoved] = useState<string | null>(null);
   const hasChzzk = accounts.some(account => account.platform === 'chzzk');
+  const hasSoop = accounts.some(account => account.platform === 'soop');
+  const [addingSoop, setAddingSoop] = useState(false);
+  const [soopLinked, setSoopLinked] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -43,8 +49,8 @@ export default function PlatformSection({ accounts, onRemoved }: Props) {
         <span>{accounts.length}개</span>
       </div>
       <p className='page-lead'>허용한 앱은 여기 연결된 모든 플랫폼의 이벤트를 받아요.</p>
-      <StatusLine tone={failure ? 'error' : 'accent'}>
-        {failure ?? (linked ? '치지직 계정을 연결했어요.' : null)}
+      <StatusLine tone={failure && !soopLinked ? 'error' : 'accent'}>
+        {soopLinked ? '숲 계정을 연결했어요.' : (failure ?? (linked ? '치지직 계정을 연결했어요.' : null))}
       </StatusLine>
       <StatusLine>{removed}</StatusLine>
       <ul className='grants'>
@@ -56,6 +62,7 @@ export default function PlatformSection({ accounts, onRemoved }: Props) {
             onRemoved={() => {
               headingRef.current?.focus();
               onRemoved(account.id);
+              setSoopLinked(false);
               setRemoved(`${account.channelName} 채널 연결을 해제했어요.`);
             }}
           />
@@ -65,9 +72,27 @@ export default function PlatformSection({ accounts, onRemoved }: Props) {
       <h3 className='platform-add-title'>플랫폼 추가</h3>
       <div className='platform-add'>
         {hasChzzk ? <Button disabled>치지직 연결됨</Button> : <Button href={CHZZK_LINK_URL}>치지직</Button>}
-        <Button disabled>숲 준비 중</Button>
+        {hasSoop ? (
+          <Button disabled>숲 연결됨</Button>
+        ) : (
+          <Button aria-expanded={addingSoop} onClick={() => setAddingSoop(value => !value)}>
+            숲
+          </Button>
+        )}
         <Button disabled>씨미 준비 중</Button>
       </div>
+      {addingSoop && !hasSoop && (
+        <SoopVerify
+          flow={SOOP_LINK_FLOW}
+          onVerified={() => {
+            setAddingSoop(false);
+            setSoopLinked(true);
+            setRemoved(null);
+            headingRef.current?.focus();
+            onLinked();
+          }}
+        />
+      )}
     </section>
   );
 }

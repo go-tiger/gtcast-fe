@@ -182,6 +182,33 @@
   color: var(--ink-2);
 }
 
+.soop-verify {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.soop-verify > .key {
+  align-self: flex-start;
+}
+
+.secret-value.soop-code {
+  font-size: 28px;
+}
+
+.soop-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.soop-steps {
+  margin: 0;
+  padding-left: 20px;
+  list-style: decimal;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
 .secret-row {
   display: flex;
   flex-wrap: wrap;

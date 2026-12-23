@@ -75,6 +75,10 @@
   margin-top: auto;
 }
 
+.login-column .key + .key {
+  margin-top: 0;
+}
+
 .login-note {
   margin: 0;
   font-size: 14px;

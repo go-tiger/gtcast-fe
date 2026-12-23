@@ -23,7 +23,7 @@ export default function LoginPage() {
           <FromNotice />
         </Suspense>
         <LoginChoices />
-        <p className='login-note'>개발자는 GitHub, 스트리머는 치지직 계정으로 로그인하고 따로 관리돼요.</p>
+        <p className='login-note'>개발자는 GitHub, 스트리머는 치지직이나 숲 계정으로 로그인하고 따로 관리돼요.</p>
       </main>
     </>
   );

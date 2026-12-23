@@ -15,7 +15,7 @@ import { useLoad } from '@/shared/lib/use-load';
 import { useSecret } from '@/shared/lib/use-secret';
 
 export default function MyConnections() {
-  const { state, retry, update } = useLoad(fetchMyConnections);
+  const { state, reload, retry, update } = useLoad(fetchMyConnections);
   const [notice, setNotice] = useSecret<string>();
   const data = state.status === 'ready' ? state.data : null;
   const grantsRef = useRef<HTMLHeadingElement>(null);
@@ -42,6 +42,7 @@ export default function MyConnections() {
           <>
             <PlatformSection
               accounts={data.me.accounts}
+              onLinked={reload}
               onRemoved={id =>
                 update(current => ({
                   ...current,
