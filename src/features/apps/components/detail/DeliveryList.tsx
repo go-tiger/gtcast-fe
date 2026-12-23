@@ -15,7 +15,7 @@ import ErrorPanel from '@/shared/components/ErrorPanel';
 import Skeleton from '@/shared/components/Skeleton';
 import StatusLine from '@/shared/components/StatusLine';
 import Table, { type Column } from '@/shared/components/Table';
-import { ApiError } from '@/shared/lib/api';
+import { errorMessage } from '@/shared/lib/api';
 import { EVENT_LABELS } from '@/shared/lib/events';
 import { formatDate, formatTime } from '@/shared/lib/format';
 import { useLoad } from '@/shared/lib/use-load';
@@ -41,6 +41,10 @@ function DeliveryState({ delivery }: { delivery: Delivery }) {
   );
 }
 
+function target(delivery: Delivery): string {
+  return `${EVENT_LABELS[delivery.type]} ${formatDate(delivery.createdAt)} ${formatTime(delivery.createdAt)}`;
+}
+
 export default function DeliveryList({ appId, enabled, filter }: Props) {
   const load = useCallback(() => fetchDeliveries(appId, filter.status), [appId, filter]);
   const { state, retry, update } = useLoad(load);
@@ -52,7 +56,7 @@ export default function DeliveryList({ appId, enabled, filter }: Props) {
 
   if (state.status === 'loading') return <Skeleton />;
   if (state.status === 'error') {
-    return <ErrorPanel title='전송 기록을 불러오지 못했어요' description='잠시 뒤 다시 시도해 주세요.' onRetry={retry} />;
+    return <ErrorPanel title='전송 기록을 불러오지 못했어요' description={errorMessage(state.error)} onRetry={retry} />;
   }
 
   const { items, nextBefore } = state.data;
@@ -65,8 +69,7 @@ export default function DeliveryList({ appId, enabled, filter }: Props) {
       update(data => ({ ...data, items: [created, ...data.items] }));
       setNotice('다시 보냈어요.');
     } catch (failure) {
-      const conflict = failure instanceof ApiError && failure.status === 409;
-      setNotice(conflict ? failure.message : '다시 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      setNotice(errorMessage(failure, '다시 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
     } finally {
       setConfirmId(null);
       setPending(false);
@@ -79,8 +82,8 @@ export default function DeliveryList({ appId, enabled, filter }: Props) {
     try {
       const next = await fetchDeliveries(appId, filter.status, before);
       update(data => ({ items: [...data.items, ...next.items], nextBefore: next.nextBefore }));
-    } catch {
-      setNotice('더 불러오지 못했어요. 다시 시도해 주세요.');
+    } catch (failure) {
+      setNotice(errorMessage(failure, '더 불러오지 못했어요. 다시 시도해 주세요.'));
     } finally {
       setLoadingMore(false);
     }
@@ -120,6 +123,7 @@ export default function DeliveryList({ appId, enabled, filter }: Props) {
         <div className='delivery-actions'>
           <Button
             variant='quiet'
+            aria-label={`자세히, ${target(row)}`}
             aria-expanded={openId === row.id}
             onClick={() => setOpenId(openId === row.id ? null : row.id)}
           >
@@ -128,6 +132,7 @@ export default function DeliveryList({ appId, enabled, filter }: Props) {
           {(row.status === 'succeeded' || row.status === 'failed') && (
             <Button
               variant='quiet'
+              aria-label={`다시 보내기, ${target(row)}`}
               onClick={() => {
                 setNotice(null);
                 setConfirmId(row.id);
@@ -143,7 +148,7 @@ export default function DeliveryList({ appId, enabled, filter }: Props) {
 
   return (
     <>
-      {notice && <StatusLine>{notice}</StatusLine>}
+      <StatusLine>{notice}</StatusLine>
       <div className='delivery-table'>
         <Table
           columns={columns}
@@ -171,7 +176,7 @@ export default function DeliveryList({ appId, enabled, filter }: Props) {
       {nextBefore && (
         <div>
           <Button disabled={loadingMore} onClick={() => handleMore(nextBefore)}>
-            더 보기
+            {loadingMore ? '불러오는 중…' : '더 보기'}
           </Button>
         </div>
       )}

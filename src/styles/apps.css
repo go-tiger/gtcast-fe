@@ -356,6 +356,7 @@
 
 .delivery-table .t {
   table-layout: fixed;
+  font-variant-numeric: tabular-nums;
 }
 
 .delivery-table .t th,

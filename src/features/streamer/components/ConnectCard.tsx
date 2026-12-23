@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { allowApp, chzzkConnectUrl, type ConnectState } from '@/features/streamer/lib/streamer';
 import Button from '@/shared/components/Button';
-import { ApiError } from '@/shared/lib/api';
+import { ApiError, errorMessage } from '@/shared/lib/api';
 import { formatDateLong } from '@/shared/lib/format';
 import { subject, topic } from '@/shared/lib/josa';
 
@@ -23,12 +23,12 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
   const { app, streamer, canAllow, grant } = data;
   const [allowed, setAllowed] = useState(false);
   const [pending, setPending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   const channel = streamer?.channelName ?? '';
 
   async function handleAllow() {
     setPending(true);
-    setFailed(false);
+    setFailed(null);
     try {
       await allowApp(app.id);
       setAllowed(true);
@@ -36,7 +36,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
     } catch (failure) {
       const expired = failure instanceof ApiError && (failure.status === 401 || failure.status === 409);
       if (expired) onChanged();
-      else setFailed(true);
+      else setFailed(errorMessage(failure, '허용하지 못했어요. 다시 시도해 주세요.'));
     } finally {
       setPending(false);
     }
@@ -44,8 +44,8 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
 
   if (grant && (allowed || returned)) {
     return (
-      <div className='connect-result'>
-        <h1 className='page-title page-title-connect'>허용했어요</h1>
+      <div className='connect-result wrap-any'>
+        <h1 className='page-title page-title-connect wrap-any'>허용했어요</h1>
         <p>
           {subject(app.name)} 이제 {channel} 채널의 채팅, 후원, 구독 이벤트를 받아요. 이 창은 닫아도 돼요.
         </p>
@@ -56,8 +56,8 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
 
   if (grant) {
     return (
-      <div className='connect-result'>
-        <h1 className='page-title page-title-connect'>이미 허용한 앱이에요</h1>
+      <div className='connect-result wrap-any'>
+        <h1 className='page-title page-title-connect wrap-any'>이미 허용한 앱이에요</h1>
         <p>
           {topic(app.name)} {formatDateLong(grant.grantedAt)}부터 {channel} 채널의 이벤트를 받고 있어요.
         </p>
@@ -67,9 +67,9 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
   }
 
   return (
-    <div className='connect-ask'>
+    <div className='connect-ask wrap-any'>
       <div className='connect-intro'>
-        <h1 className='page-title page-title-connect'>{subject(app.name)} 내 방송 이벤트를 받으려고 해요</h1>
+        <h1 className='page-title page-title-connect wrap-any'>{subject(app.name)} 내 방송 이벤트를 받으려고 해요</h1>
         <p>허용하면 이 앱이 아래 이벤트를 방송 중에 바로 받아요.</p>
       </div>
       <dl className='connect-events'>
@@ -86,7 +86,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
       {canAllow ? (
         <div className='connect-actions'>
           <Button variant='primary' size='large' disabled={pending} onClick={handleAllow}>
-            {channel} 채널로 허용
+            {pending ? '허용 중…' : `${channel} 채널로 허용`}
           </Button>
           <a className='connect-other' href={chzzkConnectUrl(app.id)}>
             다른 치지직 계정으로 연결
@@ -102,7 +102,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
       )}
       {failed && (
         <p className='field-error' role='alert'>
-          허용하지 못했어요. 다시 시도해 주세요.
+          {failed}
         </p>
       )}
     </div>

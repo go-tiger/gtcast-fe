@@ -14,7 +14,7 @@ import { type AppDetail, fetchApp, fetchAppStreamers } from '@/features/apps/lib
 import Button from '@/shared/components/Button';
 import ErrorPanel from '@/shared/components/ErrorPanel';
 import Skeleton from '@/shared/components/Skeleton';
-import { ApiError } from '@/shared/lib/api';
+import { ApiError, errorMessage } from '@/shared/lib/api';
 import { useLoad } from '@/shared/lib/use-load';
 
 export default function AppDetailView() {
@@ -25,7 +25,7 @@ export default function AppDetailView() {
 
 function MissingApp() {
   return (
-    <main className='page deleted'>
+    <main id='main' tabIndex={-1} className='page deleted'>
       <h1 className='page-title'>찾을 수 없는 앱이에요</h1>
       <Button href='/apps'>내 앱으로</Button>
     </main>
@@ -42,8 +42,8 @@ function AppDetailContent({ id }: { id: string }) {
 
   if (deletedName !== null) {
     return (
-      <main className='page deleted'>
-        <h1 className='page-title'>{deletedName} 앱을 지웠어요</h1>
+      <main id='main' tabIndex={-1} className='page deleted'>
+        <h1 className='page-title wrap-any'>{deletedName} 앱을 지웠어요</h1>
         <p>이 앱의 API 키, 웹훅, 연결 링크는 이제 쓸 수 없어요. 붙어 있던 소켓도 끊었어요.</p>
         <Button href='/apps'>내 앱으로</Button>
       </main>
@@ -52,7 +52,7 @@ function AppDetailContent({ id }: { id: string }) {
 
   if (state.status === 'loading') {
     return (
-      <main className='page page-detail'>
+      <main id='main' tabIndex={-1} className='page page-detail'>
         <Skeleton />
       </main>
     );
@@ -61,10 +61,10 @@ function AppDetailContent({ id }: { id: string }) {
   if (state.status === 'error') {
     if (state.error instanceof ApiError && state.error.status === 404) return <MissingApp />;
     return (
-      <main className='page page-detail'>
+      <main id='main' tabIndex={-1} className='page page-detail'>
         <ErrorPanel
           title='앱을 불러오지 못했어요'
-          description='서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.'
+          description={errorMessage(state.error)}
           onRetry={retry}
         />
       </main>
@@ -76,7 +76,7 @@ function AppDetailContent({ id }: { id: string }) {
   const patch = (change: Partial<AppDetail>) => update(data => ({ ...data, app: { ...data.app, ...change } }));
 
   return (
-    <main className='page page-detail'>
+    <main id='main' tabIndex={-1} className='page page-detail'>
       <AppTitle app={app} onRenamed={name => patch({ name })} />
       <div className='detail-columns'>
         <div className='detail-main'>

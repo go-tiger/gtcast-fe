@@ -6,12 +6,14 @@ import CreateAppForm from '@/features/apps/components/CreateAppForm';
 import SocketQuickstart from '@/features/apps/components/SocketQuickstart';
 import { type App, APP_LIMIT, fetchApps } from '@/features/apps/lib/apps';
 import Button from '@/shared/components/Button';
+import ConfirmPanel from '@/shared/components/ConfirmPanel';
 import EmptyState from '@/shared/components/EmptyState';
 import ErrorPanel from '@/shared/components/ErrorPanel';
 import OneTimeSecret from '@/shared/components/OneTimeSecret';
 import Skeleton from '@/shared/components/Skeleton';
 import Table, { type Column } from '@/shared/components/Table';
 import { formatDate } from '@/shared/lib/format';
+import { errorMessage } from '@/shared/lib/api';
 import { useLoad } from '@/shared/lib/use-load';
 import { useSecret } from '@/shared/lib/use-secret';
 
@@ -21,7 +23,11 @@ const COLUMNS: Column<App>[] = [
     header: '이름',
     rowHeader: true,
     width: '26%',
-    render: app => <Link href={`/apps/view?id=${app.id}`}>{app.name}</Link>,
+    render: app => (
+      <Link className='wrap-any' href={`/apps/view?id=${app.id}`}>
+        {app.name}
+      </Link>
+    ),
   },
   {
     key: 'key',
@@ -48,13 +54,16 @@ export default function MyApps() {
   const apps = state.status === 'ready' ? state.data : null;
   const full = !!apps && apps.length >= APP_LIMIT;
 
+  const [discarding, setDiscarding] = useState(false);
+
   function openForm() {
+    setDiscarding(false);
     setCreated(null);
     setCreating(true);
   }
 
   return (
-    <main className='page apps-list'>
+    <main id='main' tabIndex={-1} className='page apps-list'>
       <div className='apps-head'>
         <div>
           <h1 className='page-title'>내 앱</h1>
@@ -65,7 +74,7 @@ export default function MyApps() {
           )}
         </div>
         <div className='apps-head-action'>
-          <Button variant='primary' disabled={!apps || full} onClick={openForm}>
+          <Button variant='primary' disabled={!apps || full} onClick={created ? () => setDiscarding(true) : openForm}>
             앱 만들기
           </Button>
           {full && (
@@ -73,6 +82,16 @@ export default function MyApps() {
           )}
         </div>
       </div>
+
+      {discarding && created && (
+        <ConfirmPanel
+          destructive
+          message='아직 복사 안 했으면 지금 복사하세요. 새 앱을 만들면 이 키는 다시 볼 수 없어요.'
+          confirmLabel='새 앱 만들기'
+          onConfirm={openForm}
+          onCancel={() => setDiscarding(false)}
+        />
+      )}
 
       {creating && (
         <CreateAppForm
@@ -90,7 +109,10 @@ export default function MyApps() {
           title={`${created.name} 앱을 만들었어요`}
           message='API 키는 지금 한 번만 보여요. 안전한 곳에 저장해 두세요. 잃어버리면 앱 상세에서 다시 발급할 수 있어요.'
           value={created.apiKey}
-          onDismiss={() => setCreated(null)}
+          onDismiss={() => {
+            setDiscarding(false);
+            setCreated(null);
+          }}
         />
       )}
 
@@ -98,7 +120,7 @@ export default function MyApps() {
       {state.status === 'error' && (
         <ErrorPanel
           title='앱 목록을 불러오지 못했어요'
-          description='서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.'
+          description={errorMessage(state.error)}
           onRetry={retry}
         />
       )}

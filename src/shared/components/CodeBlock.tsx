@@ -8,7 +8,7 @@ type Props = {
 
 export default function CodeBlock({ children, copyValue }: Props) {
   const block = (
-    <pre className='code'>
+    <pre className='code' translate='no'>
       <code>{children}</code>
     </pre>
   );

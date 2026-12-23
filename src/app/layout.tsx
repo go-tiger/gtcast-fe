@@ -38,7 +38,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang='ko' className={`${familjen.variable} ${plex.variable} ${plexKr.variable} ${jetbrains.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a className='skip-link' href='#main'>
+          본문 바로가기
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

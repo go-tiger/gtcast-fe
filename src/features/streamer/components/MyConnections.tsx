@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import GrantRow from '@/features/streamer/components/GrantRow';
 import StreamerAccount from '@/features/streamer/components/StreamerAccount';
 import { fetchMyConnections, type StreamerMe } from '@/features/streamer/lib/streamer';
@@ -9,6 +10,7 @@ import Skeleton from '@/shared/components/Skeleton';
 import StatusLine from '@/shared/components/StatusLine';
 import StreamerHeader from '@/shared/components/StreamerHeader';
 import Table, { type Column } from '@/shared/components/Table';
+import { errorMessage } from '@/shared/lib/api';
 import { PLATFORM_LABELS } from '@/shared/lib/events';
 import { formatDate } from '@/shared/lib/format';
 import { useLoad } from '@/shared/lib/use-load';
@@ -26,11 +28,12 @@ export default function MyConnections() {
   const { state, retry, update } = useLoad(fetchMyConnections);
   const [notice, setNotice] = useSecret<string>();
   const data = state.status === 'ready' ? state.data : null;
+  const grantsRef = useRef<HTMLHeadingElement>(null);
 
   return (
     <>
       <StreamerHeader>{data && <StreamerAccount channelName={data.me.channelName} />}</StreamerHeader>
-      <main className='page page-me'>
+      <main id='main' tabIndex={-1} className='page page-me'>
         <div>
           <h1 className='page-title'>연결 관리</h1>
           <p className='page-lead'>내 방송 이벤트를 받는 앱을 보고, 필요 없는 앱은 끊을 수 있어요.</p>
@@ -40,7 +43,7 @@ export default function MyConnections() {
         {state.status === 'error' && (
           <ErrorPanel
             title='연결 정보를 불러오지 못했어요'
-            description='서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.'
+            description={errorMessage(state.error)}
             onRetry={retry}
           />
         )}
@@ -54,10 +57,10 @@ export default function MyConnections() {
 
             <section className='me-section' aria-labelledby='grants'>
               <div className='me-section-head'>
-                <h2 id='grants'>허용한 앱</h2>
+                <h2 id='grants' ref={grantsRef} tabIndex={-1}>허용한 앱</h2>
                 <span>{data.grants.length}개</span>
               </div>
-              {notice && <StatusLine>{notice}</StatusLine>}
+              <StatusLine>{notice}</StatusLine>
               {data.grants.length > 0 ? (
                 <ul className='grants'>
                   {data.grants.map(grant => (
@@ -65,6 +68,7 @@ export default function MyConnections() {
                       key={grant.id}
                       grant={grant}
                       onRevoked={() => {
+                        grantsRef.current?.focus();
                         update(current => ({
                           ...current,
                           grants: current.grants.filter(item => item.id !== grant.id),

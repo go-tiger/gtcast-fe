@@ -54,6 +54,10 @@ export function updateWebhook(
   return apiFetch(`/dev/apps/${id}/webhook`, jsonBody('PATCH', { webhookUrl }));
 }
 
+export function rotateWebhookSecret(id: string): Promise<{ webhookSecret: string }> {
+  return apiFetch(`/dev/apps/${id}/webhook/secret`, { method: 'POST' });
+}
+
 export function deleteApp(id: string): Promise<void> {
   return apiFetch(`/dev/apps/${id}`, { method: 'DELETE' });
 }

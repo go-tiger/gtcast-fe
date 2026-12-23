@@ -1,8 +1,8 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { APP_NAME_MAX, createApp } from '@/features/apps/lib/apps';
-import { ApiError } from '@/shared/lib/api';
+import { errorMessage } from '@/shared/lib/api';
 import Button from '@/shared/components/Button';
 import TextField from '@/shared/components/TextField';
 
@@ -16,16 +16,21 @@ export default function CreateAppForm({ onCreated, onCancel }: Props) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    if (!name.trim()) return setError('앱 이름을 적어 주세요.');
+    if (!name.trim()) {
+      inputRef.current?.focus();
+      return setError('앱 이름을 적어 주세요.');
+    }
     setPending(true);
     setError(null);
     try {
       onCreated(await createApp(name.trim()));
     } catch (failure) {
-      const limited = failure instanceof ApiError && failure.status === 400;
-      setError(limited ? failure.message : '앱을 만들지 못했어요. 다시 시도해 주세요.');
+      setError(errorMessage(failure, '앱을 만들지 못했어요. 다시 시도해 주세요.'));
+      inputRef.current?.focus();
       setPending(false);
     }
   }
@@ -34,6 +39,9 @@ export default function CreateAppForm({ onCreated, onCancel }: Props) {
     <form className='create-form' onSubmit={handleSubmit}>
       <TextField
         label='앱 이름'
+        ref={inputRef}
+        name='appName'
+        spellCheck={false}
         placeholder='예: 방송 알리미 봇'
         autoComplete='off'
         autoFocus
@@ -45,7 +53,7 @@ export default function CreateAppForm({ onCreated, onCancel }: Props) {
       />
       <div className='create-actions'>
         <Button type='submit' disabled={pending}>
-          만들기
+          {pending ? '만드는 중…' : '만들기'}
         </Button>
         <Button variant='quiet' onClick={onCancel}>
           취소

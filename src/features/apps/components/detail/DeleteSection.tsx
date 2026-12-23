@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { errorMessage } from '@/shared/lib/api';
 import { type AppDetail, deleteApp } from '@/features/apps/lib/apps';
 import Button from '@/shared/components/Button';
 import ConfirmPanel from '@/shared/components/ConfirmPanel';
@@ -14,16 +15,16 @@ type Props = {
 export default function DeleteSection({ app, streamerCount, onDeleted }: Props) {
   const [confirming, setConfirming] = useState(false);
   const [pending, setPending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
 
   async function handleDelete() {
     setPending(true);
-    setFailed(false);
+    setFailed(null);
     try {
       await deleteApp(app.id);
       onDeleted();
-    } catch {
-      setFailed(true);
+    } catch (failure) {
+      setFailed(errorMessage(failure, '앱을 지우지 못했어요. 다시 시도해 주세요.'));
       setPending(false);
     }
   }
@@ -46,13 +47,13 @@ export default function DeleteSection({ app, streamerCount, onDeleted }: Props) 
           onConfirm={handleDelete}
           onCancel={() => {
             setConfirming(false);
-            setFailed(false);
+            setFailed(null);
           }}
         />
       )}
       {failed && (
         <p className='field-error' role='alert'>
-          앱을 지우지 못했어요. 다시 시도해 주세요.
+          {failed}
         </p>
       )}
     </section>

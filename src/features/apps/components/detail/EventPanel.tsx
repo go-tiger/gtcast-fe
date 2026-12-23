@@ -12,11 +12,11 @@ export default function EventPanel() {
       <div className='event-headers'>
         <h3>웹훅 요청 헤더</h3>
         <dl>
-          <dt>X-Gtcast-Event-Id</dt>
+          <dt translate='no'>X-Gtcast-Event-Id</dt>
           <dd>이벤트 id, 위 id와 같아요</dd>
-          <dt>X-Gtcast-Timestamp</dt>
+          <dt translate='no'>X-Gtcast-Timestamp</dt>
           <dd>보낸 시각, 유닉스 초</dd>
-          <dt>X-Gtcast-Signature</dt>
+          <dt translate='no'>X-Gtcast-Signature</dt>
           <dd>sha256=시크릿으로 만든 HMAC</dd>
         </dl>
       </div>

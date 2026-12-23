@@ -21,11 +21,11 @@ const SECTIONS = [
 
 export default function DocsContent() {
   return (
-    <main className='page page-docs'>
+    <main id='main' tabIndex={-1} className='page page-docs'>
       <div className='docs-intro'>
         <h1 className='page-title'>개발자 문서</h1>
         <p>
-          치지직 방송의 채팅, 후원, 구독을 cast-event 하나의 형식으로 받아요. 소켓, 웹훅, REST 어느 쪽으로 받아도 형식과
+          치지직 방송의 채팅, 후원, 구독을 <span translate='no'>cast-event</span> 하나의 형식으로 받아요. 소켓, 웹훅, REST 어느 쪽으로 받아도 형식과
           id는 같아요.
         </p>
         <nav className='docs-toc' aria-label='문서 목차'>
@@ -92,7 +92,9 @@ export default function DocsContent() {
       </section>
 
       <section id='cast-event' className='docs-section' aria-labelledby='d-event'>
-        <h2 id='d-event'>cast-event 형식</h2>
+        <h2 id='d-event'>
+          <span translate='no'>cast-event</span> 형식
+        </h2>
         <div className='docs-columns'>
           <div className='docs-fields'>
             <DocTable
@@ -121,12 +123,15 @@ export default function DocsContent() {
       <section id='webhook' className='docs-section' aria-labelledby='d-hook'>
         <h2 id='d-hook'>웹훅으로 받기</h2>
         <p>
-          앱 상세에서 https 주소를 등록하면 이벤트마다 cast-event JSON을 POST로 보내요. 5초 안에 2xx로 답하지 않으면
+          앱 상세에서 https 주소를 등록하면 이벤트마다 <span translate='no'>cast-event</span> JSON을 POST로 보내요. 5초 안에 2xx로 답하지 않으면
           1초, 5초, 30초 뒤 최대 세 번 다시 보내요.
         </p>
         <p>
           앱 상세의 웹훅 전송 기록에서 최근 7일 전송 결과를 보고 다시 보낼 수 있어요. 다시 보낸 이벤트는
-          X-Gtcast-Event-Id가 같아요.
+          <span translate='no'>X-Gtcast-Event-Id</span>가 같아요.
+        </p>
+        <p>
+          시크릿을 잃어버렸거나 바꿔야 하면 앱 상세에서 재발급해요. 재발급하면 이전 시크릿은 바로 못 써요.
         </p>
         <DocTable
           head={['헤더', '값']}
@@ -144,7 +149,7 @@ export default function DocsContent() {
       <section id='rest' className='docs-section' aria-labelledby='d-rest'>
         <h2 id='d-rest'>REST로 조회하기</h2>
         <p>
-          x-api-key 헤더에 API 키를 넣어요. 이벤트는 30일 동안 보관해요. 허용받지 않은 스트리머나 종류를 물으면
+          <span translate='no'>x-api-key</span> 헤더에 API 키를 넣어요. 이벤트는 30일 동안 보관해요. 허용받지 않은 스트리머나 종류를 물으면
           403이에요.
         </p>
         <DocTable

@@ -25,7 +25,7 @@ export default function StreamerAccount({ channelName }: { channelName: string }
 
   return (
     <>
-      <span className='account-name'>{channelName}</span>
+      <span className='account-name' title={channelName}>{channelName}</span>
       {failed && (
         <span className='account-name' role='alert'>
           로그아웃하지 못했어요

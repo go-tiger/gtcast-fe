@@ -8,7 +8,7 @@ import { fetchConnectState } from '@/features/streamer/lib/streamer';
 import ErrorPanel from '@/shared/components/ErrorPanel';
 import Skeleton from '@/shared/components/Skeleton';
 import StreamerHeader from '@/shared/components/StreamerHeader';
-import { ApiError } from '@/shared/lib/api';
+import { ApiError, errorMessage } from '@/shared/lib/api';
 import { direction } from '@/shared/lib/josa';
 import { useLoad } from '@/shared/lib/use-load';
 
@@ -28,9 +28,11 @@ function ConnectContent({ appId, returned }: { appId: string; returned: boolean 
   return (
     <div className='connect-screen'>
       <StreamerHeader variant='connect'>
-        {channel && <span className='account-name'>{direction(channel)} 로그인됨</span>}
+        {channel && <span className='account-name' title={channel}>
+            {direction(channel)} 로그인됨
+          </span>}
       </StreamerHeader>
-      <main className='connect-main'>
+      <main id='main' tabIndex={-1} className='connect-main'>
         <div className='connect-card'>
           {state.status === 'loading' && <Skeleton />}
           {missing && (
@@ -42,7 +44,7 @@ function ConnectContent({ appId, returned }: { appId: string; returned: boolean 
           {state.status === 'error' && !missing && (
             <ErrorPanel
               title='앱 정보를 불러오지 못했어요'
-              description='서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.'
+              description={errorMessage(state.error)}
               onRetry={retry}
             />
           )}

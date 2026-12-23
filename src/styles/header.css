@@ -31,6 +31,10 @@
   gap: 16px;
 }
 
+.site-header-end {
+  min-width: 0;
+}
+
 .logo {
   font: 600 20px/1 var(--f-display);
   letter-spacing: -0.028em;
@@ -38,6 +42,11 @@
 }
 
 .account-name {
+  min-width: 0;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
 }

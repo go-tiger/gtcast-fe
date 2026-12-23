@@ -39,7 +39,7 @@ export default function DeveloperAccount() {
 
   return (
     <>
-      <span className='account-name'>{developer.channelName}</span>
+      <span className='account-name' title={developer.channelName}>{developer.channelName}</span>
       {failed && (
         <span className='account-name' role='alert'>
           로그아웃하지 못했어요

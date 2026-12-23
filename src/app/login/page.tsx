@@ -12,7 +12,7 @@ export default function LoginPage() {
   return (
     <>
       <LoginHeader />
-      <main className='page login'>
+      <main id='main' tabIndex={-1} className='page login'>
         <div className='login-intro'>
           <h1>치지직 방송 이벤트를 앱으로 받아요</h1>
           <p>

@@ -21,7 +21,7 @@ export default function DocTable({ head, widths, rows }: Props) {
           {rows.map(([name, ...cells]) => (
             <tr key={name}>
               <td>
-                <code className='mono'>{name}</code>
+                <code className='mono' translate='no'>{name}</code>
               </td>
               {cells.map((cell, index) => (
                 <td key={index}>{cell}</td>

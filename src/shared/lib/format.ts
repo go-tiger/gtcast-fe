@@ -1,4 +1,4 @@
-const DATE_PARTS = new Intl.DateTimeFormat('en-CA', {
+const DATE_PARTS = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul',
   year: 'numeric',
   month: '2-digit',
@@ -6,8 +6,9 @@ const DATE_PARTS = new Intl.DateTimeFormat('en-CA', {
 });
 
 function seoulDate(value: string): [string, string, string] {
-  const [year, month, day] = DATE_PARTS.format(new Date(value)).split('-');
-  return [year, month, day];
+  const parts = DATE_PARTS.formatToParts(new Date(value));
+  const pick = (type: Intl.DateTimeFormatPartTypes) => parts.find(part => part.type === type)?.value ?? '';
+  return [pick('year'), pick('month'), pick('day')];
 }
 
 export function formatDate(value: string): string {
@@ -19,7 +20,7 @@ export function formatDateLong(value: string): string {
   return `${year}년 ${Number(month)}월 ${Number(day)}일`;
 }
 
-const TIME = new Intl.DateTimeFormat('en-GB', {
+const TIME = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul',
   hour: '2-digit',
   minute: '2-digit',
@@ -28,5 +29,7 @@ const TIME = new Intl.DateTimeFormat('en-GB', {
 });
 
 export function formatTime(value: string): string {
-  return TIME.format(new Date(value));
+  const parts = TIME.formatToParts(new Date(value));
+  const pick = (type: Intl.DateTimeFormatPartTypes) => parts.find(part => part.type === type)?.value ?? '';
+  return [pick('hour'), pick('minute'), pick('second')].join(':');
 }

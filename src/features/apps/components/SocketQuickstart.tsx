@@ -13,7 +13,7 @@ export default function SocketQuickstart() {
           <Link href='/docs#cast-event'>cast-event 형식</Link>
         </div>
       </div>
-      <pre className='code'>
+      <pre className='code' translate='no'>
         <code>
           <span className='kw'>import</span> {'{ io }'} <span className='kw'>from</span>{' '}
           <span className='str'>&quot;socket.io-client&quot;</span>;{'\n\n'}

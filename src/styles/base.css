@@ -115,3 +115,26 @@ a:hover {
     animation: none !important;
   }
 }
+
+.wrap-any {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
