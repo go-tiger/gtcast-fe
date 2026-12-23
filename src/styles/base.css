@@ -20,6 +20,12 @@
   --key-edge: oklch(80% 0.016 254);
   --error: oklch(50% 0.19 27);
   --error-wash: oklch(96% 0.025 27);
+  --chzzk-green: #00ffa3;
+  --chzzk-black: #000000;
+  --soop-blue: #0182ff;
+  --soop-black: #17191c;
+  --cime-violet: #7b34f3;
+  --cime-white: #ffffff;
   --success: oklch(46% 0.12 150);
   --f-display: var(--font-familjen), var(--font-plex-kr), sans-serif;
   --f-body: var(--font-plex), var(--font-plex-kr), sans-serif;

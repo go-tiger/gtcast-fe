@@ -101,7 +101,7 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
         </div>
       ) : (
         <div className='connect-actions'>
-          <Button variant='primary' size='large' href={chzzkConnectUrl(app.id)}>
+          <Button variant='chzzk' size='large' href={chzzkConnectUrl(app.id)}>
             치지직으로 연결하고 허용
           </Button>
           <span className='connect-help'>치지직 화면에서 로그인한 뒤 이 화면으로 돌아와요.</span>

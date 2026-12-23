@@ -71,15 +71,21 @@ export default function PlatformSection({ accounts, onRemoved, onLinked }: Props
       {accounts.length === 1 && <p className='field-help'>마지막 플랫폼은 연결을 해제할 수 없어요.</p>}
       <h3 className='platform-add-title'>플랫폼 추가</h3>
       <div className='platform-add'>
-        {hasChzzk ? <Button disabled>치지직 연결됨</Button> : <Button href={CHZZK_LINK_URL}>치지직</Button>}
+        {hasChzzk ? <Button variant='chzzk' disabled>
+            치지직 연결됨
+          </Button> : <Button variant='chzzk' href={CHZZK_LINK_URL}>치지직</Button>}
         {hasSoop ? (
-          <Button disabled>숲 연결됨</Button>
+          <Button variant='soop' disabled>
+            숲 연결됨
+          </Button>
         ) : (
-          <Button aria-expanded={addingSoop} onClick={() => setAddingSoop(value => !value)}>
+          <Button variant='soop' aria-expanded={addingSoop} onClick={() => setAddingSoop(value => !value)}>
             숲
           </Button>
         )}
-        <Button disabled>씨미 준비 중</Button>
+        <Button variant='cime' disabled>
+          씨미 준비 중
+        </Button>
       </div>
       {addingSoop && !hasSoop && (
         <SoopVerify

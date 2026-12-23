@@ -2,14 +2,14 @@ import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
 type Look = {
-  variant?: 'default' | 'primary' | 'quiet' | 'danger';
+  variant?: 'default' | 'primary' | 'quiet' | 'danger' | 'chzzk' | 'soop' | 'cime';
   size?: 'default' | 'large';
 };
 
 type Props = Look &
   (({ href: string } & Omit<ComponentProps<'a'>, 'href'>) | ({ href?: undefined } & ComponentProps<'button'>));
 
-const VARIANTS = { default: '', primary: 'p', quiet: 'q', danger: 'd' };
+const VARIANTS = { default: '', primary: 'p', quiet: 'q', danger: 'd', chzzk: 'chzzk', soop: 'soop', cime: 'cime' };
 
 function classes({ variant = 'default', size = 'default' }: Look, className?: string): string {
   return ['key', VARIANTS[variant], size === 'large' && 'lg', className].filter(Boolean).join(' ');

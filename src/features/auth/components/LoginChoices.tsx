@@ -22,10 +22,10 @@ export default function LoginChoices() {
           <li>앱 허용은 개발자가 보낸 연결 링크에서 해요</li>
           <li>허용을 끊으면 그 앱은 바로 이벤트를 못 받아요</li>
         </ul>
-        <Button size='large' href={STREAMER_LOGIN_URL}>
+        <Button variant='chzzk' size='large' href={STREAMER_LOGIN_URL}>
           치지직으로 스트리머 로그인
         </Button>
-        <Button size='large' href='/login/soop'>
+        <Button variant='soop' size='large' href='/login/soop'>
           숲으로 스트리머 로그인
         </Button>
         <span className='field-help'>씨미는 준비 중이에요</span>

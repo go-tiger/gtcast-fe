@@ -55,6 +55,24 @@
   color: var(--error);
 }
 
+.key.chzzk {
+  background: var(--chzzk-green);
+  border-color: var(--chzzk-green);
+  color: var(--chzzk-black);
+}
+
+.key.soop {
+  background: var(--soop-blue);
+  border-color: var(--soop-blue);
+  color: var(--soop-black);
+}
+
+.key.cime {
+  background: var(--cime-violet);
+  border-color: var(--cime-violet);
+  color: var(--cime-white);
+}
+
 .key.lg {
   min-height: 48px;
 }
