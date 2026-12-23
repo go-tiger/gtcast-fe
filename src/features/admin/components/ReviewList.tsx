@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { type AdminApp, fetchAdminApps, type ReviewAction, reviewApp } from '@/features/admin/lib/admin';
-import { type AppStatus, APP_STATUSES } from '@/features/apps/lib/apps';
+import { type AdminApp, type AdminTab, fetchAdminApps, type ReviewAction, reviewApp } from '@/features/admin/lib/admin';
+import { APP_STATUSES } from '@/features/apps/lib/apps';
 import Button from '@/shared/components/Button';
 import ConfirmPanel from '@/shared/components/ConfirmPanel';
 import EmptyState from '@/shared/components/EmptyState';
@@ -16,16 +16,19 @@ import { useLoad } from '@/shared/lib/use-load';
 
 const NOTE_MAX = 500;
 const PURPOSE_PREVIEW = 80;
+const NOTE_ACTIONS: ReviewAction[] = ['reject', 'suspend', 'soop/reject', 'soop/revoke'];
 
 const CONFIRMS = {
   reject: { label: '거절', message: '이 앱 신청을 거절할까요? 사유는 개발자에게 보여요.' },
   suspend: { label: '정지', message: '이 앱을 정지할까요? 붙어 있던 소켓이 바로 끊겨요. 사유는 개발자에게 보여요.' },
   release: { label: '정지 해제', message: '정지를 해제할까요? 앱을 다시 쓸 수 있게 돼요.' },
+  'soop/reject': { label: '숲 거절', message: '숲 사용 신청을 거절할까요? 사유는 개발자에게 보여요.' },
+  'soop/revoke': { label: '숲 취소', message: '숲 사용을 취소할까요? 이 앱에 숲 이벤트가 바로 안 가요.' },
 };
 
 type Selected = { app: AdminApp; action: keyof typeof CONFIRMS };
 
-export default function ReviewList({ status }: { status: AppStatus }) {
+export default function ReviewList({ status }: { status: AdminTab }) {
   const load = useCallback(() => fetchAdminApps(status), [status]);
   const { state, reload, retry } = useLoad(load);
   const [selected, setSelected] = useState<Selected | null>(null);
@@ -40,7 +43,7 @@ export default function ReviewList({ status }: { status: AppStatus }) {
   }
 
   async function run(app: AdminApp, action: ReviewAction) {
-    const needsNote = action === 'reject' || action === 'suspend';
+    const needsNote = NOTE_ACTIONS.includes(action);
     if (needsNote && !note.trim()) return setFailed('사유를 적어 주세요.');
     setPending(true);
     setFailed(null);
@@ -55,6 +58,9 @@ export default function ReviewList({ status }: { status: AppStatus }) {
       setPending(false);
     }
   }
+
+  const soopTab = status === 'soop';
+  const purposeOf = (app: AdminApp) => (soopTab ? (app.soopReason ?? '') : app.purpose);
 
   const columns: Column<AdminApp>[] = [
     {
@@ -81,24 +87,58 @@ export default function ReviewList({ status }: { status: AppStatus }) {
       key: 'purpose',
       header: '목적',
       width: '32%',
-      render: app =>
-        app.purpose.length > PURPOSE_PREVIEW ? (
+      render: app => {
+        const text = purposeOf(app);
+        return text.length > PURPOSE_PREVIEW ? (
           <details>
-            <summary className='wrap-any'>{app.purpose.slice(0, PURPOSE_PREVIEW)}…</summary>
-            <p className='purpose-cell'>{app.purpose}</p>
+            <summary className='wrap-any'>{text.slice(0, PURPOSE_PREVIEW)}…</summary>
+            <p className='purpose-cell'>{text}</p>
           </details>
         ) : (
-          <span className='purpose-cell'>{app.purpose}</span>
-        ),
+          <span className='purpose-cell'>{text}</span>
+        );
+      },
     },
-    { key: 'created', header: '만든 날', width: '12%', numeric: true, render: app => formatDate(app.createdAt) },
+    {
+      key: 'created',
+      header: soopTab ? '신청일' : '만든 날',
+      width: '12%',
+      numeric: true,
+      render: app => formatDate((soopTab ? app.soopRequestedAt : null) ?? app.createdAt),
+    },
     { key: 'streamers', header: '스트리머', width: '8%', numeric: true, render: app => app.streamerCount },
+    ...(status === 'approved'
+      ? [
+          {
+            key: 'soop',
+            header: '숲',
+            width: '8%',
+            render: (app: AdminApp) =>
+              app.soopAccess === 'approved' ? <span className='on'>사용</span> : <span className='off'>안 함</span>,
+          },
+        ]
+      : []),
     {
       key: 'actions',
       header: '동작',
       width: '16%',
       render: app => (
         <div className='review-actions'>
+          {soopTab && (
+            <>
+              <Button disabled={pending} aria-label={`${app.name} 숲 승인`} onClick={() => run(app, 'soop/approve')}>
+                승인
+              </Button>
+              <Button variant='quiet' aria-label={`${app.name} 숲 거절`} onClick={() => select({ app, action: 'soop/reject' })}>
+                거절
+              </Button>
+            </>
+          )}
+          {status === 'approved' && app.soopAccess === 'approved' && (
+            <Button variant='quiet' aria-label={`${app.name} 숲 취소`} onClick={() => select({ app, action: 'soop/revoke' })}>
+              숲 취소
+            </Button>
+          )}
           {app.status === 'pending' && (
             <>
               <Button disabled={pending} aria-label={`${app.name} 승인`} onClick={() => run(app, 'approve')}>
@@ -109,7 +149,7 @@ export default function ReviewList({ status }: { status: AppStatus }) {
               </Button>
             </>
           )}
-          {app.status === 'approved' && (
+          {!soopTab && app.status === 'approved' && (
             <Button variant='quiet' aria-label={`${app.name} 정지`} onClick={() => select({ app, action: 'suspend' })}>
               정지
             </Button>
@@ -132,7 +172,7 @@ export default function ReviewList({ status }: { status: AppStatus }) {
   return (
     <>
       {state.data.length === 0 ? (
-        <EmptyState compact title={`${APP_STATUSES[status].label} 앱이 없어요`} />
+        <EmptyState compact title={soopTab ? '숲 신청이 없어요' : `${APP_STATUSES[status].label} 앱이 없어요`} />
       ) : (
         <Table columns={columns} rows={state.data} rowKey={app => app.id} minWidth={840} />
       )}

@@ -48,7 +48,7 @@ export default function PlatformSection({ accounts, onRemoved, onLinked }: Props
         </h2>
         <span>{accounts.length}개</span>
       </div>
-      <p className='page-lead'>허용한 앱은 여기 연결된 모든 플랫폼의 이벤트를 받아요.</p>
+      <p className='page-lead'>허용한 앱은 여기 연결된 플랫폼의 이벤트를 받아요. 숲 이벤트는 승인된 앱만 받아요.</p>
       <StatusLine tone={failure && !soopLinked ? 'error' : 'accent'}>
         {soopLinked ? '숲 계정을 연결했어요.' : (failure ?? (linked ? '치지직 계정을 연결했어요.' : null))}
       </StatusLine>

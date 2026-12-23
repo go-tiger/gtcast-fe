@@ -9,6 +9,7 @@ import DeleteSection from '@/features/apps/components/detail/DeleteSection';
 import DeliverySection from '@/features/apps/components/detail/DeliverySection';
 import EventPanel from '@/features/apps/components/detail/EventPanel';
 import LockedSection from '@/features/apps/components/detail/LockedSection';
+import SoopSection from '@/features/apps/components/detail/SoopSection';
 import StatusPanel from '@/features/apps/components/detail/StatusPanel';
 import StreamerSection from '@/features/apps/components/detail/StreamerSection';
 import WebhookSection from '@/features/apps/components/detail/WebhookSection';
@@ -89,19 +90,21 @@ function AppDetailContent({ id }: { id: string }) {
               <ApiKeySection app={app} onRotated={apiKeyPrefix => patch({ apiKeyPrefix, hasKey: true })} />
               <WebhookSection app={app} onChanged={webhookUrl => patch({ webhookUrl })} />
               <DeliverySection appId={app.id} enabled={app.webhookUrl !== null} />
+              <SoopSection app={app} onRequested={next => patch(next)} />
             </>
           ) : (
             <>
               <LockedSection title='API 키' />
               <LockedSection title='웹훅' />
               <LockedSection title='웹훅 전송 기록' />
+              <LockedSection title='숲 사용' />
             </>
           )}
           <ConnectLinkSection url={app.connectUrl} />
           <StreamerSection streamers={streamers} count={streamerCount} />
           <DeleteSection app={app} streamerCount={streamerCount} onDeleted={() => setDeletedName(app.name)} />
         </div>
-        <EventPanel />
+        <EventPanel soop={app.soopAccess === 'approved'} />
       </div>
     </main>
   );

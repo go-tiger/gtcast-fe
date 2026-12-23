@@ -10,12 +10,13 @@ import {
   STREAMERS_EXAMPLE,
 } from '@/features/docs/lib/code-examples';
 import CodeTabs from '@/shared/components/CodeTabs';
-import { EVENT_TABS } from '@/shared/lib/event-samples';
+import { EVENT_TABS, SOOP_EVENT_TABS } from '@/shared/lib/event-samples';
 
 const SECTIONS = [
   ['start', '시작하기'],
   ['socket', '소켓'],
   ['cast-event', 'cast-event 형식'],
+  ['soop', '숲 이벤트'],
   ['webhook', '웹훅'],
   ['rest', 'REST'],
 ];
@@ -111,22 +112,39 @@ export default function DocsContent() {
               widths={['28%', '22%', '50%']}
               rows={[
                 ['id', '공통', '이벤트 id. 소켓, 웹훅, REST가 같은 값이에요'],
-                ['platform', '공통', '지금은 chzzk'],
+                ['platform', '공통', 'chzzk 또는 soop'],
                 ['streamerId', '공통', 'GT Cast의 스트리머 id'],
                 ['type', '공통', 'chat, donation, subscription'],
                 ['at', '공통', '일어난 시각, ISO 문자열'],
                 ['nickname', '모두', '보낸 시청자 닉네임'],
                 ['message', 'chat, donation', '채팅이나 후원 메시지'],
                 ['userRole', 'chat', '채팅한 사람의 역할'],
-                ['amount, donationType', 'donation', '후원 금액(숫자)과 후원 방식'],
-                ['tierNo, tierName, month', 'subscription', '구독 등급과 개월 수'],
+                ['amount', 'donation', '후원 크기(숫자). 단위는 unit을 보세요'],
+                ['unit', 'donation', 'KRW(치지직, 원), BALLOON(숲 별풍선, 영상풍선), ADBALLOON(숲 애드벌룬류)'],
+                [
+                  'donationType',
+                  'donation',
+                  '치지직은 CHAT, VIDEO. 숲은 BALLOON, ADBALLOON, VIDEO_BALLOON, STATION_ADBALLOON',
+                ],
+                ['tierNo, tierName, month', 'subscription', '구독 등급과 개월 수. 숲은 tierName이 null이고 month를 모르면 null'],
               ]}
             />
           </div>
           <div className='docs-samples'>
-            <CodeTabs label='예시 종류' tabs={EVENT_TABS} copyable />
+            <CodeTabs label='예시 종류' tabs={[...EVENT_TABS, ...SOOP_EVENT_TABS]} copyable />
           </div>
         </div>
+      </section>
+
+      <section id='soop' className='docs-section' aria-labelledby='d-soop'>
+        <h2 id='d-soop'>숲 이벤트</h2>
+        <p>
+          숲 연동은 숲 공식 API가 아니어서 예고 없이 멈출 수 있어요. 숲 이벤트는 앱 상세에서 숲 사용을 신청해 승인된 앱에만 가요.
+        </p>
+        <p>
+          별풍선과 애드벌룬의 amount는 원이 아니라 개수예요. unit으로 구분하세요. 숲의 subscription은 결제가 아니라 시청자가 보내는 구독
+          세리머니예요.
+        </p>
       </section>
 
       <section id='webhook' className='docs-section' aria-labelledby='d-hook'>

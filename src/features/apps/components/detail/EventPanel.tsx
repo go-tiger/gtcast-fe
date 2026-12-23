@@ -1,14 +1,14 @@
 import CodeTabs from '@/shared/components/CodeTabs';
-import { EVENT_TABS } from '@/shared/lib/event-samples';
+import { EVENT_TABS, SOOP_EVENT_TABS } from '@/shared/lib/event-samples';
 
-export default function EventPanel() {
+export default function EventPanel({ soop }: { soop: boolean }) {
   return (
     <aside className='event-panel' aria-labelledby='event-panel'>
       <div className='event-panel-head'>
         <h2 id='event-panel'>이 앱이 받는 이벤트</h2>
         <p>소켓, 웹훅, REST 모두 같은 형식이에요.</p>
       </div>
-      <CodeTabs label='이벤트 종류' tabs={EVENT_TABS} />
+      <CodeTabs label='이벤트 종류' tabs={soop ? [...EVENT_TABS, ...SOOP_EVENT_TABS] : EVENT_TABS} />
       <div className='event-headers'>
         <h3>웹훅 요청 헤더</h3>
         <dl>

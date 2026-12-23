@@ -21,12 +21,13 @@ export type StreamerGrant = {
   appId: string;
   appName: string;
   developerName: string | null;
+  receivesSoop: boolean;
   events: EventType[];
   grantedAt: string;
 };
 
 export type ConnectState = {
-  app: { id: string; name: string; developerName: string | null };
+  app: { id: string; name: string; developerName: string | null; receivesSoop: boolean };
   streamer: { displayName: string; accounts: { platform: Platform; channelName: string }[] } | null;
   canAllow: boolean;
   grant: { grantedAt: string } | null;

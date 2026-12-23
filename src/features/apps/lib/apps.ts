@@ -8,6 +8,8 @@ export const APP_PURPOSE_MAX = 500;
 
 export type AppStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
 
+export type SoopAccess = 'none' | 'requested' | 'approved' | 'rejected';
+
 export const APP_STATUSES: Record<AppStatus, { label: string; className: string }> = {
   pending: { label: '심사 중', className: 'off' },
   approved: { label: '사용 중', className: 'on' },
@@ -22,6 +24,9 @@ export type App = {
   purpose: string;
   reviewNote: string | null;
   reviewedAt: string | null;
+  soopAccess: SoopAccess;
+  soopReason: string | null;
+  soopNote: string | null;
   hasKey: boolean;
   apiKeyPrefix: string | null;
   webhookUrl: string | null;
@@ -61,6 +66,10 @@ export function renameApp(id: string, name: string): Promise<AppDetail> {
 
 export function updatePurpose(id: string, purpose: string): Promise<AppDetail> {
   return apiFetch(`/dev/apps/${id}`, jsonBody('PATCH', { purpose }));
+}
+
+export function requestSoop(id: string, reason: string): Promise<AppDetail> {
+  return apiFetch(`/dev/apps/${id}/soop`, jsonBody('POST', { reason }));
 }
 
 export function rotateAppKey(id: string): Promise<{ id: string; apiKey: string }> {

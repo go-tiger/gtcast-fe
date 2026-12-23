@@ -70,7 +70,14 @@ export default function ConnectCard({ data, returned, onChanged }: Props) {
     <div className='connect-ask wrap-any'>
       <div className='connect-intro'>
         <h1 className='page-title page-title-connect wrap-any'>{subject(app.name)} 내 방송 이벤트를 받으려고 해요</h1>
-        <p>허용하면 이 앱이 아래 이벤트를 방송 중에 바로 받아요. 연결한 모든 플랫폼의 이벤트가 가고, 나중에 추가하는 플랫폼도 포함돼요.</p>
+        <p>
+          허용하면 이 앱이 아래 이벤트를 방송 중에 바로 받아요. 연결한 플랫폼의 이벤트가 가고, 나중에 추가하는 플랫폼도 포함돼요.
+        </p>
+        <p>
+          {app.receivesSoop
+            ? '치지직, 숲 이벤트를 받아요.'
+            : '숲 이벤트는 운영자가 승인한 앱에만 가요. 승인되면 다시 묻지 않고 보내요.'}
+        </p>
       </div>
       <dl className='connect-events'>
         {EVENT_DETAILS.map(([name, detail]) => (

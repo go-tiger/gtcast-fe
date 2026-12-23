@@ -40,6 +40,7 @@ export default function GrantRow({ grant, onRevoked }: Props) {
         <div className='grant-app'>
           <span className='grant-name wrap-any'>{grant.appName}</span>
           <span className='grant-meta wrap-any'>{meta}</span>
+          {grant.receivesSoop && <span className='grant-meta'>치지직, 숲 이벤트를 받아요</span>}
         </div>
         <span className='grant-events'>{formatEvents(grant.events)}</span>
         <Button aria-label={`허용 끊기, ${grant.appName}`} onClick={() => setConfirming(true)}>허용 끊기</Button>
