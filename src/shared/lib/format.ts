@@ -18,3 +18,15 @@ export function formatDateLong(value: string): string {
   const [year, month, day] = seoulDate(value);
   return `${year}년 ${Number(month)}월 ${Number(day)}일`;
 }
+
+const TIME = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Seoul',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+});
+
+export function formatTime(value: string): string {
+  return TIME.format(new Date(value));
+}

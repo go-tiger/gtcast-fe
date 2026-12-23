@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
 export type Column<Row> = {
   key: string;
@@ -15,9 +15,10 @@ type Props<Row> = {
   rows: Row[];
   rowKey: (row: Row) => string;
   minWidth?: number;
+  renderDetail?: (row: Row) => ReactNode;
 };
 
-export default function Table<Row>({ columns, rows, rowKey, minWidth }: Props<Row>) {
+export default function Table<Row>({ columns, rows, rowKey, minWidth, renderDetail }: Props<Row>) {
   return (
     <div className='table-scroll'>
       <table className='t' style={{ minWidth }}>
@@ -36,22 +37,32 @@ export default function Table<Row>({ columns, rows, rowKey, minWidth }: Props<Ro
           </tr>
         </thead>
         <tbody>
-          {rows.map(row => (
-            <tr key={rowKey(row)}>
-              {columns.map(column => {
-                const Cell = column.rowHeader ? 'th' : 'td';
-                return (
-                  <Cell
-                    key={column.key}
-                    scope={column.rowHeader ? 'row' : undefined}
-                    className={column.numeric ? 'num' : column.title ? 'title' : undefined}
-                  >
-                    {column.render(row)}
-                  </Cell>
-                );
-              })}
-            </tr>
-          ))}
+          {rows.map(row => {
+            const detail = renderDetail?.(row);
+            return (
+              <Fragment key={rowKey(row)}>
+                <tr>
+                  {columns.map(column => {
+                    const Cell = column.rowHeader ? 'th' : 'td';
+                    return (
+                      <Cell
+                        key={column.key}
+                        scope={column.rowHeader ? 'row' : undefined}
+                        className={column.numeric ? 'num' : column.title ? 'title' : undefined}
+                      >
+                        {column.render(row)}
+                      </Cell>
+                    );
+                  })}
+                </tr>
+                {detail && (
+                  <tr>
+                    <td colSpan={columns.length}>{detail}</td>
+                  </tr>
+                )}
+              </Fragment>
+            );
+          })}
         </tbody>
       </table>
     </div>

@@ -6,6 +6,7 @@ import ApiKeySection from '@/features/apps/components/detail/ApiKeySection';
 import AppTitle from '@/features/apps/components/detail/AppTitle';
 import ConnectLinkSection from '@/features/apps/components/detail/ConnectLinkSection';
 import DeleteSection from '@/features/apps/components/detail/DeleteSection';
+import DeliverySection from '@/features/apps/components/detail/DeliverySection';
 import EventPanel from '@/features/apps/components/detail/EventPanel';
 import StreamerSection from '@/features/apps/components/detail/StreamerSection';
 import WebhookSection from '@/features/apps/components/detail/WebhookSection';
@@ -81,6 +82,7 @@ function AppDetailContent({ id }: { id: string }) {
         <div className='detail-main'>
           <ApiKeySection app={app} onRotated={apiKeyPrefix => patch({ apiKeyPrefix })} />
           <WebhookSection app={app} onChanged={webhookUrl => patch({ webhookUrl })} />
+          <DeliverySection appId={app.id} enabled={app.webhookUrl !== null} />
           <ConnectLinkSection url={app.connectUrl} />
           <StreamerSection streamers={streamers} count={streamerCount} />
           <DeleteSection app={app} streamerCount={streamerCount} onDeleted={() => setDeletedName(app.name)} />

@@ -124,6 +124,10 @@ export default function DocsContent() {
           앱 상세에서 https 주소를 등록하면 이벤트마다 cast-event JSON을 POST로 보내요. 5초 안에 2xx로 답하지 않으면
           1초, 5초, 30초 뒤 최대 세 번 다시 보내요.
         </p>
+        <p>
+          앱 상세의 웹훅 전송 기록에서 최근 7일 전송 결과를 보고 다시 보낼 수 있어요. 다시 보낸 이벤트는
+          X-Gtcast-Event-Id가 같아요.
+        </p>
         <DocTable
           head={['헤더', '값']}
           widths={['32%', '68%']}
